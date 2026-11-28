@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="571.68pt" height="302.112pt" viewBox="0 0 571.68 302.112" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T08:55:59.573708</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 302.112 
+L 571.68 302.112 
+L 571.68 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18 284.112 
+L 553.68 284.112 
+L 553.68 18 
+L 18 18 
+L 18 284.112 
+z
+" clip-path="url(#p5e60ab3f6c)" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 37.131429 111.51936 
+L 190.182857 111.51936 
+Q 192.478629 111.51936 192.478629 109.2384 
+L 192.478629 59.8176 
+Q 192.478629 57.53664 190.182857 57.53664 
+L 37.131429 57.53664 
+Q 34.835657 57.53664 34.835657 59.8176 
+L 34.835657 109.2384 
+Q 34.835657 111.51936 37.131429 111.51936 
+z
+" clip-path="url(#p5e60ab3f6c)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 347.060571 111.51936 
+L 500.112 111.51936 
+Q 502.407771 111.51936 502.407771 109.2384 
+L 502.407771 59.8176 
+Q 502.407771 57.53664 500.112 57.53664 
+L 347.060571 57.53664 
+Q 344.7648 57.53664 344.7648 59.8176 
+L 344.7648 109.2384 
+Q 344.7648 111.51936 347.060571 111.51936 
+z
+" clip-path="url(#p5e60ab3f6c)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 37.131429 259.78176 
+L 327.929143 259.78176 
+Q 330.224914 259.78176 330.224914 257.5008 
+L 330.224914 147.2544 
+Q 330.224914 144.97344 327.929143 144.97344 
+L 37.131429 144.97344 
+Q 34.835657 144.97344 34.835657 147.2544 
+L 34.835657 257.5008 
+Q 34.835657 259.78176 37.131429 259.78176 
+z
+" clip-path="url(#p5e60ab3f6c)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 282.908541 221.502604 
+Q 317.544456 153.055722 382.154626 114.903065 
+" clip-path="url(#p5e60ab3f6c)" style="fill: none; stroke: #e4572e; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 376.801116 115.27714 
+L 382.154626 114.903065 
+L 379.24178 119.410318 
+z
+" clip-path="url(#p5e60ab3f6c)" style="fill: #e4572e; stroke: #e4572e; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 437.062826 192.8736 
+Q 448.456 192.8736 457.613105 192.8736 
+" clip-path="url(#p5e60ab3f6c)" style="fill: none; stroke: #e4572e; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 453.213105 190.6736 
+L 457.613105 192.8736 
+L 453.213105 195.0736 
+z
+" clip-path="url(#p5e60ab3f6c)" style="fill: #e4572e; stroke: #e4572e; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 138.528 209.9808 
+L 243.750857 209.9808 
+" clip-path="url(#p5e60ab3f6c)" style="fill: none; stroke: #c9ccd1; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #222222; font: 700 10.5px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="44.784" y="75.154048" transform="rotate(-0 44.784 75.154048)">order-config-1</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #222222; font: 10px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="46.697143" y="95.442137" transform="rotate(-0 46.697143 95.442137)">크루아상</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #222222; font: 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: end" x="182.530286" y="94.917137" transform="rotate(-0 182.530286 94.917137)">3500</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #e4572e; font: 700 10.5px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="354.713143" y="75.154048" transform="rotate(-0 354.713143 75.154048)">order-config-2</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #e4572e; font: 700 10px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="356.626286" y="95.442137" transform="rotate(-0 356.626286 95.442137)">크루아상</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #e4572e; font: 700 10px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: end" x="492.459429" y="94.890575" transform="rotate(-0 492.459429 94.890575)">3800</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #222222; font: 700 10.5px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="48.610286" y="164.084062" transform="rotate(-0 48.610286 164.084062)">파드 템플릿</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #222222; font: 10.5px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="52.436571" y="190.03245" transform="rotate(-0 52.436571 190.03245)">image: order:1</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #222222; font: 10.5px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="52.436571" y="212.84205" transform="rotate(-0 52.436571 212.84205)">configMap:</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #c9ccd1; font: 10.5px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="140.441143" y="212.84205" transform="rotate(-0 140.441143 212.84205)">order-config-1</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #e4572e; font: 700 10.5px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="140.441143" y="235.961728" transform="rotate(-0 140.441143 235.961728)">order-config-2</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #555555; font: 10.5px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="370.018286" y="196.350084" transform="rotate(-0 370.018286 196.350084)">지문</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #c9ccd1; font: 11px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: middle" x="412.107429" y="195.938131" transform="rotate(-0 412.107429 195.938131)">5f8b</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #e4572e; font: 700 11.5px 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: middle" x="484.806857" y="196.046881" transform="rotate(-0 484.806857 196.046881)">a31e</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #e4572e; font: 700 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="431.238857" y="234.531631" transform="rotate(-0 431.238857 234.531631)">롤링 업데이트</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5e60ab3f6c">
+   <rect x="18" y="18" width="535.68" height="266.112"/>
+  </clipPath>
+ </defs>
+</svg>

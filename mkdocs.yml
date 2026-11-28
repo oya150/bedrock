@@ -69,6 +69,10 @@ nav:
         - 10. 암호와 열쇠, 남이 못 읽게 메시지를 바꾸는 법: computer/10-how-to-keep-messages-secret.md
         - 11. 메시지가 가는 길, 인터넷과 서버: computer/11-how-messages-travel.md
         - 12. 검색과 색인, 쌓인 메시지에서 낱말 찾기: computer/12-how-search-works.md
+        - 13. DNS, 이름을 숫자 주소로 바꾸는 인터넷 전화번호부: computer/13-dns.md
+        - 14. 와이파이와 공유기, 휴대폰이 인터넷에 닿는 첫걸음: computer/14-wifi.md
+        - 15. 지연과 대역폭, 빠르다는 말의 두 뜻: computer/15-latency-bandwidth.md
+        - 16. 잃어버린 조각, 받았다는 답을 기다렸다가 다시 보내기: computer/16-lost-pieces.md
       - 2단계 · 알고리즘:
         - algorithms/index.md
         - 1. 빅오, 양말이 두 배가 되면 늘어나는 일: algorithms/01-why-big-o.md
@@ -87,6 +91,12 @@ nav:
         - ai/index.md
         - 1. 다음 낱말 맞히기, 휴대폰 자판과 챗봇이 하는 일: ai/01-next-word.md
         - 2. 토큰, 챗봇이 글을 자르는 조각: ai/02-tokens.md
+      - 2단계 · 네트워크:
+        - network/index.md
+        - 1. 포트, 한 컴퓨터 안에서 프로그램을 찾아가는 번호: network/01-ports.md
+        - 2. TCP, 조각을 빠짐없이 차례대로 받는 약속: network/02-tcp.md
+        - 3. UDP, 기다리지 않고 바로 보내기: network/03-udp.md
+        - 4. HTTP, 요청과 응답: network/04-http.md
       - 3단계 · Elasticsearch:
         - elasticsearch/index.md
         - 1. 역색인, 검색 엔진이 낱말에서 글로 가는 목록: elasticsearch/01-inverted-index.md
@@ -124,6 +134,24 @@ nav:
         - 16. 자바 프로그램의 시작 준비, 클래스 읽기, 예열, 미리 저장하기: kubernetes/16-jvm-startup.md
         - 17. Secret, 쿠버네티스가 비밀번호를 담는 봉투: kubernetes/17-secret.md
         - 18. 최소 권한, 들어갈 방의 열쇠만 주기: kubernetes/18-least-privilege.md
+        - 19. 파드 네트워크와 CNI, 어느 노드의 파드든 주소 하나로 닿는 길: kubernetes/19-pod-network.md
+        - 20. Ingress와 Gateway, 바깥 요청이 클러스터로 들어오는 문: kubernetes/20-ingress.md
+        - 21. NetworkPolicy, 파드끼리 오갈 길 정하기: kubernetes/21-network-policy.md
+        - 22. 스케줄러, 파드가 뜰 노드 고르기: kubernetes/22-scheduler.md
+        - 23. 프로브, 살아 있음과 준비됨을 따로 묻기: kubernetes/23-probes.md
+        - 24. ConfigMap, 설정을 이미지 밖에 두기: kubernetes/24-configmap.md
+        - 25. Job과 CronJob, 끝나는 일 맡기기: kubernetes/25-jobs.md
+        - 26. HPA, 바쁠 때 파드 늘리기: kubernetes/26-hpa.md
+        - 27. StatefulSet, 이름과 디스크를 지키는 파드: kubernetes/27-statefulset.md
+        - 28. DaemonSet, 노드마다 하나씩 띄우는 파드: kubernetes/28-daemonset.md
+        - 29. API 서버와 etcd, 모든 상태가 모이는 곳: kubernetes/29-api-server-etcd.md
+        - 30. 노드 고장, 죽은 노드의 파드가 옮겨 가는 길: kubernetes/30-node-failure.md
+      - 3단계 · 서버 네트워크:
+        - server-network/index.md
+        - 1. HTTPS와 TLS, 엿듣지 못하고 고치지 못하게: server-network/01-tls.md
+        - 2. 사설 주소와 NAT, 주소 하나를 여럿이 나눠 쓰기: server-network/02-nat.md
+        - 3. 방화벽, 들어올 수 있는 문만 열기: server-network/03-firewall.md
+        - 4. 로드밸런서, 서버 여러 대에 나눠 보내기: server-network/04-load-balancer.md
       - 3단계 · 보안:
         - security/index.md
         - 1. 디지털 서명, 고쳐 쓴 로그인 토큰이 들키는 까닭: security/01-signature.md

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.08pt" height="146.88pt" viewBox="0 0 460.08 146.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-28T08:56:01.692238</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 146.88 
+L 460.08 146.88 
+L 460.08 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 31.310631 73.44 
+Q 231.455487 73.44 430.035095 73.44 
+" clip-path="url(#p2c42afa9d8)" style="fill: none; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 424.435095 70.64 
+L 430.035095 73.44 
+L 424.435095 76.24 
+z
+" clip-path="url(#p2c42afa9d8)" style="fill: #555555; stroke: #555555; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 153.7056 73.44 
+L 295.0656 73.44 
+" clip-path="url(#p2c42afa9d8)" style="fill: none; stroke: #e4572e; stroke-width: 6"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #e4572e; font: 700 12px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="224.3856" y="56.987862" transform="rotate(-0 224.3856 56.987862)">300초 기다림</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="57.5808" y="106.293635" transform="rotate(-0 57.5808 106.293635)">신호 끊김</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="153.7056" y="106.260979" transform="rotate(-0 153.7056 106.260979)">Unknown · 표시</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="295.0656" y="106.260979" transform="rotate(-0 295.0656 106.260979)">내보내기</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(369.817172 100.675729)">새 파드</text>
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(367.617172 111.846229)">order-4</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 57.5808 78.400421 
+C 58.85543 78.400421 60.078026 77.87776 60.979325 76.947547 
+C 61.880624 76.017335 62.38704 74.755519 62.38704 73.44 
+C 62.38704 72.124481 61.880624 70.862665 60.979325 69.932453 
+C 60.078026 69.00224 58.85543 68.479579 57.5808 68.479579 
+C 56.30617 68.479579 55.083574 69.00224 54.182275 69.932453 
+C 53.280976 70.862665 52.77456 72.124481 52.77456 73.44 
+C 52.77456 74.755519 53.280976 76.017335 54.182275 76.947547 
+C 55.083574 77.87776 56.30617 78.400421 57.5808 78.400421 
+z
+" clip-path="url(#p2c42afa9d8)" style="fill: #ffffff; stroke: #555555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 153.7056 78.400421 
+C 154.98023 78.400421 156.202826 77.87776 157.104125 76.947547 
+C 158.005424 76.017335 158.51184 74.755519 158.51184 73.44 
+C 158.51184 72.124481 158.005424 70.862665 157.104125 69.932453 
+C 156.202826 69.00224 154.98023 68.479579 153.7056 68.479579 
+C 152.43097 68.479579 151.208374 69.00224 150.307075 69.932453 
+C 149.405776 70.862665 148.89936 72.124481 148.89936 73.44 
+C 148.89936 74.755519 149.405776 76.017335 150.307075 76.947547 
+C 151.208374 77.87776 152.43097 78.400421 153.7056 78.400421 
+z
+" clip-path="url(#p2c42afa9d8)" style="fill: #ffffff; stroke: #555555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 295.0656 78.400421 
+C 296.34023 78.400421 297.562826 77.87776 298.464125 76.947547 
+C 299.365424 76.017335 299.87184 74.755519 299.87184 73.44 
+C 299.87184 72.124481 299.365424 70.862665 298.464125 69.932453 
+C 297.562826 69.00224 296.34023 68.479579 295.0656 68.479579 
+C 293.79097 68.479579 292.568374 69.00224 291.667075 69.932453 
+C 290.765776 70.862665 290.25936 72.124481 290.25936 73.44 
+C 290.25936 74.755519 290.765776 76.017335 291.667075 76.947547 
+C 292.568374 77.87776 293.79097 78.400421 295.0656 78.400421 
+z
+" clip-path="url(#p2c42afa9d8)" style="fill: #ffffff; stroke: #555555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 385.536 78.400421 
+C 386.81063 78.400421 388.033226 77.87776 388.934525 76.947547 
+C 389.835824 76.017335 390.34224 74.755519 390.34224 73.44 
+C 390.34224 72.124481 389.835824 70.862665 388.934525 69.932453 
+C 388.033226 69.00224 386.81063 68.479579 385.536 68.479579 
+C 384.26137 68.479579 383.038774 69.00224 382.137475 69.932453 
+C 381.236176 70.862665 380.72976 72.124481 380.72976 73.44 
+C 380.72976 74.755519 381.236176 76.017335 382.137475 76.947547 
+C 383.038774 77.87776 384.26137 78.400421 385.536 78.400421 
+z
+" clip-path="url(#p2c42afa9d8)" style="fill: #ffffff; stroke: #555555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2c42afa9d8">
+   <rect x="18" y="18" width="424.08" height="110.88"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -5,8 +5,8 @@
 | 단계 | 갈래 | 누구를 생각하고 썼나 |
 |---|---|---|
 | 1단계 · 누구나 | [컴퓨터](computer/index.md) | 더하기와 빼기를 아는 누구나 |
-| 2단계 · 코드 입문 | [알고리즘](algorithms/index.md), [AI](ai/index.md) | 코드를 막 배우기 시작한 분 |
-| 3단계 · 실제 소프트웨어 | [Elasticsearch](elasticsearch/index.md), [쿠버네티스](kubernetes/index.md), [보안](security/index.md) | 프로그램을 조금 다뤄 본 분 |
+| 2단계 · 코드 입문 | [알고리즘](algorithms/index.md), [AI](ai/index.md), [네트워크](network/index.md) | 코드를 막 배우기 시작한 분 |
+| 3단계 · 실제 소프트웨어 | [Elasticsearch](elasticsearch/index.md), [쿠버네티스](kubernetes/index.md), [서버 네트워크](server-network/index.md), [보안](security/index.md) | 프로그램을 조금 다뤄 본 분 |
 
 단계가 달라도 같은 생각이 이어져요. 1단계 컴퓨터 12편의 도감 찾아보기는 2단계에서 업다운 놀이와 B-트리로 다시 나오고 3단계에서는 검색 엔진의 역색인이 돼요. 아래 그림은 이렇게 이어지는 글을 선으로 묶은 거예요.
 
@@ -19,6 +19,8 @@
 **많은 것 중에서 빨리 찾기**: [컴퓨터 12편](computer/12-how-search-works.md) → [알고리즘 3편](algorithms/03-why-sorted-is-fast.md) → [알고리즘 11편](algorithms/11-btree.md) → [ES 1편](elasticsearch/01-inverted-index.md) → [ES 7편](elasticsearch/07-intersection.md) → [ES 11편](elasticsearch/11-bkd.md)
 
 **급한 것부터 꺼내기**: [알고리즘 10편](algorithms/10-heap.md) → [ES 9편](elasticsearch/09-top-k.md) → [ES 12편](elasticsearch/12-distributed-search.md)
+
+**메시지가 서버까지 가는 길**: [컴퓨터 11편](computer/11-how-messages-travel.md) → [컴퓨터 13편](computer/13-dns.md) → [컴퓨터 16편](computer/16-lost-pieces.md) → [네트워크 1편](network/01-ports.md) → [네트워크 2편](network/02-tcp.md) → [서버 네트워크 4편](server-network/04-load-balancer.md) → [쿠버네티스 19편](kubernetes/19-pod-network.md)
 
 **이름으로 자리 정하기**: [알고리즘 9편](algorithms/09-hash.md) → [ES 3편](elasticsearch/03-routing.md) → [ES 13편](elasticsearch/13-cardinality.md)
 

@@ -141,7 +141,7 @@ def attach(ax, step):
         label(ax, 10.0, 2.6, "A에 붙임", fs=12, color=RED, bold=True)
     elif step == 2:
         pod(ax, 0.7, 4.0, 2.6, 1.6, dim=True)
-        cross(ax, 2.0, 4.6, s=0.4)
+        label(ax, 2.0, 4.55, "비움", fs=13, color=RED, bold=True)
         pod(ax, 4.5, 4.0, 2.6, 1.6, name="새 파드", hot=True)
         ax.plot([3.4, 2.0], [1.95, 3.95], color=GREY, lw=3.5)
         label(ax, 5.8, 4.55, "?", fs=16, color=RED, bold=True)

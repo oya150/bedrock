@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-13T21:47:31.433093</dc:date>
+    <dc:date>2026-11-28T08:55:56.055361</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ L 175.356 173.99669
 L 175.356 63.499034 
 L 31.392 63.499034 
 z
-" clip-path="url(#p111bfc07f8)" style="fill: #ffffff; stroke: #555555; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p99b57c92a7)" style="fill: #ffffff; stroke: #555555; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 282.492 92.748414 
@@ -43,7 +43,7 @@ L 396.324 92.748414
 L 396.324 56.999172 
 L 282.492 56.999172 
 z
-" clip-path="url(#p111bfc07f8)" style="fill: #e9ecef; stroke: #c9ccd1; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p99b57c92a7)" style="fill: #e9ecef; stroke: #c9ccd1; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 282.492 173.99669 
@@ -51,12 +51,12 @@ L 396.324 173.99669
 L 396.324 138.247448 
 L 282.492 138.247448 
 z
-" clip-path="url(#p111bfc07f8)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p99b57c92a7)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 177.03 128.497655 
 L 280.818 156.122069 
-" clip-path="url(#p111bfc07f8)" style="fill: none; stroke: #e4572e; stroke-width: 4; stroke-linecap: square"/>
+" clip-path="url(#p99b57c92a7)" style="fill: none; stroke: #e4572e; stroke-width: 4; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <text style="fill: #222222; font: 700 11.5px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.436" y="81.942982" transform="rotate(-0 41.436 81.942982)">PVC (디스크 신청서)</text>
@@ -88,7 +88,7 @@ L 280.818 156.122069
   </g>
  </g>
  <defs>
-  <clipPath id="p111bfc07f8">
+  <clipPath id="p99b57c92a7">
    <rect x="18" y="18" width="401.76" height="188.496"/>
   </clipPath>
  </defs>
