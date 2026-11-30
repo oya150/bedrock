@@ -122,6 +122,16 @@ nav:
         - 6. 로그 먼저 쓰기(WAL), 커밋한 주문이 정전에도 남는 까닭: database/06-wal.md
         - 7. 동시에 고치기, 잠금과 격리: database/07-locks-isolation.md
         - 8. 복제와 백업, 장부를 다른 컴퓨터와 다른 때에 남겨 두기: database/08-replication-backup.md
+      - 2단계 · 분산 시스템:
+        - distributed/index.md
+        - 1. 답이 오지 않을 때, 네트워크 너머로 부르면 생기는 셋째 결과: distributed/01-unknown-result.md
+        - 2. 재시도와 멱등성, 몇 번 보내도 한 번만 처리하기: distributed/02-retry-idempotency.md
+        - 3. 샤딩, 장부를 여러 컴퓨터에 나눠 담기: distributed/03-sharding.md
+        - 4. 복제본 여러 대와 쿼럼, 쓴 무리와 읽는 무리를 겹치게 하기: distributed/04-quorum.md
+        - 5. 시계를 믿을 수 없어요, 시각 대신 번호로 차례 정하기: distributed/05-clocks.md
+        - 6. 고장 알아채기, 죽었는지 느린지 모를 때: distributed/06-failure-detection.md
+        - 7. 합의, 과반이 정하기: distributed/07-consensus.md
+        - 8. 갈라졌을 때 고르기, 일관성과 가용성: distributed/08-partition-choice.md
       - 3단계 · Elasticsearch:
         - elasticsearch/index.md
         - 1. 역색인, 검색 엔진이 낱말에서 글로 가는 목록: elasticsearch/01-inverted-index.md

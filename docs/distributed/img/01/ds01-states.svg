@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="431.064pt" height="192.3408pt" viewBox="0 0 431.064 192.3408" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T22:52:43.454021</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 192.3408 
+L 431.064 192.3408 
+L 431.064 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18 174.3408 
+L 413.064 174.3408 
+L 413.064 18 
+L 18 18 
+L 18 174.3408 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 28.044 167.688 
+L 182.052 167.688 
+L 182.052 24.6528 
+L 28.044 24.6528 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: #ffffff; stroke: #555555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 44.784 84.528 
+L 165.312 84.528 
+L 165.312 57.9168 
+L 44.784 57.9168 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 44.784 117.792 
+L 165.312 117.792 
+L 165.312 91.1808 
+L 44.784 91.1808 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 44.784 151.056 
+L 165.312 151.056 
+L 165.312 124.4448 
+L 44.784 124.4448 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 299.232 121.1184 
+L 399.672 121.1184 
+L 399.672 87.8544 
+L 299.232 87.8544 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 170.628462 132.400528 
+Q 232.271938 121.118411 291.495929 110.279114 
+" clip-path="url(#pcdcdf02d27)" style="fill: none; stroke: #e4572e; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 284.624399 108.283602 
+L 291.495929 110.279114 
+L 285.776601 114.579031 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: #e4572e; stroke: #e4572e; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 293.923303 95.785917 
+Q 232.272182 83.696436 172.595911 71.994213 
+" clip-path="url(#pcdcdf02d27)" style="fill: none; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 177.906485 76.092726 
+L 172.595911 71.994213 
+L 179.061066 70.204862 
+z
+" clip-path="url(#pcdcdf02d27)" style="fill: #555555; stroke: #555555; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #222222; font: 700 11.5px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="105.048" y="41.765978" transform="rotate(-0 105.048 41.765978)">민지 주문 결제 칸</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #222222; font: 11.5px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="105.048" y="75.029978" transform="rotate(-0 105.048 75.029978)">결제됨</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #222222; font: 11.5px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="105.048" y="108.293978" transform="rotate(-0 105.048 108.293978)">실패</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #e4572e; font: 700 12px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="105.048" y="141.75915" transform="rotate(-0 105.048 141.75915)">확인 중</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #222222; font: 11.5px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="349.452" y="108.293978" transform="rotate(-0 349.452 108.293978)">결제 서버</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #e4572e; font: 700 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="225.576" y="143.055631" transform="rotate(-0 225.576 143.055631)">물어봄</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #555555; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="238.968" y="74.941775" transform="rotate(-0 238.968 74.941775)">4000 받았음</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcdcdf02d27">
+   <rect x="18" y="18" width="395.064" height="156.3408"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -7,9 +7,9 @@
 import os
 import re
 
-STAGE = {"computer": 1, "algorithms": 2, "ai": 2, "network": 2, "os": 2, "database": 2, "elasticsearch": 3, "kubernetes": 3, "server-network": 3, "security": 3}   # 컴퓨터 분야만 단계가 있다
+STAGE = {"computer": 1, "algorithms": 2, "ai": 2, "network": 2, "os": 2, "database": 2, "distributed": 2, "elasticsearch": 3, "kubernetes": 3, "server-network": 3, "security": 3}   # 컴퓨터 분야만 단계가 있다
 STAGE_NAME = {1: "1단계 · 누구나", 2: "2단계 · 코드 입문", 3: "3단계 · 실제 소프트웨어"}
-TOPIC = {"computer": "컴퓨터", "algorithms": "알고리즘", "ai": "AI", "network": "네트워크", "os": "운영체제", "database": "데이터베이스", "elasticsearch": "Elasticsearch", "kubernetes": "쿠버네티스", "server-network": "서버 네트워크", "security": "보안"}
+TOPIC = {"computer": "컴퓨터", "algorithms": "알고리즘", "ai": "AI", "network": "네트워크", "os": "운영체제", "database": "데이터베이스", "distributed": "분산 시스템", "elasticsearch": "Elasticsearch", "kubernetes": "쿠버네티스", "server-network": "서버 네트워크", "security": "보안"}
 LINK = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 
 _bridges = None   # 글 경로 -> {"before": set(), "after": set()}
