@@ -102,6 +102,16 @@ nav:
         - 2. TCP, 조각을 빠짐없이 차례대로 받는 약속: network/02-tcp.md
         - 3. UDP, 기다리지 않고 바로 보내기: network/03-udp.md
         - 4. HTTP, 요청과 응답: network/04-http.md
+      - 2단계 · 운영체제:
+        - os/index.md
+        - 1. 프로세스, 실행해서 메모리에 올라온 프로그램: os/01-process.md
+        - 2. 커널과 시스템 호출, 프로그램이 디스크와 화면을 쓰는 길: os/02-kernel-syscall.md
+        - 3. 스케줄링과 문맥 교환, 코어 둘이 프로세스 넷을 번갈아 돌리는 법: os/03-scheduling.md
+        - 4. 스레드, 한 프로세스 안에서 메모리를 같이 쓰는 일꾼들: os/04-threads.md
+        - 5. 가상 메모리와 페이지, 프로세스마다 따로 받는 주소: os/05-virtual-memory.md
+        - 6. 메모리가 모자랄 때, 스왑과 OOM 킬러: os/06-out-of-memory.md
+        - 7. 파일 쓰기와 fsync, 쓴 글이 디스크에 닿는 때: os/07-file-write.md
+        - 8. 기다리는 일 다루기, 블로킹과 이벤트 루프: os/08-waiting-io.md
       - 3단계 · Elasticsearch:
         - elasticsearch/index.md
         - 1. 역색인, 검색 엔진이 낱말에서 글로 가는 목록: elasticsearch/01-inverted-index.md

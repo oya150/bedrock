@@ -77,7 +77,7 @@ CPU를 다툴 때 커널은 예약이 큰 쪽에 CPU 시간을 더 많이 줘요
 
 ## 4. CPU 한도를 넘으면 다음 조각까지 기다려요
 
-커널은 CPU를 아주 짧은 시간 조각으로 잘라서 나눠 줘요. 주문 처리-1이 주문 네 건을 한꺼번에 처리한다고 해 볼게요. 주문 한 건이 CPU 하나를 한 조각 동안 쓴다고 쳐요.
+커널은 컨테이너가 CPU를 쓴 양을 정해 둔 짧은 기간(보통 0.1초)마다 세요. 이 기간을 조각이라고 부를게요. 주문 처리-1이 주문 네 건을 한꺼번에 처리한다고 해 볼게요. 주문 한 건이 CPU 하나를 한 조각 동안 쓴다고 쳐요.
 
 먼저 한도가 없을 때예요. 아래 그림에서 주문 네 건이 어느 조각에서 끝나는지 보세요.
 
@@ -143,14 +143,14 @@ requests는 노드를 고를 때 쓰는 예약이에요. 노드에 남는 CPU가
 - **requests**: 스케줄러가 노드를 고를 때 더하는 예약. 주문 처리는 CPU 2, 메모리 2Gi를 예약했어요.
 - **limits**: 넘으면 막히는 한도. 주문 처리는 CPU 3, 메모리 3Gi가 한도예요.
 - **스케줄러**: 새 파드를 놓을 노드를 고르는 쿠버네티스의 부품. 노드마다 예약의 합을 세요.
-- **스로틀**: CPU 한도를 넘은 컨테이너를 다음 시간 조각까지 기다리게 하는 일. 주문 4가 조각 2로 밀렸어요.
+- **스로틀**: CPU 한도를 넘은 컨테이너를 다음 조각(정해 둔 기간)까지 기다리게 하는 일. 주문 4가 조각 2로 밀렸어요.
 - **OOM 킬**: 메모리 한도를 넘은 프로세스를 커널이 끝내는 일. 주문 처리-1이 두 번 겪었어요.
 
 [^cpu]: 쿠버네티스에서 CPU 1은 물리 코어 하나, 또는 가상 머신이라면 가상 코어 하나예요. `0.5`나 `500m`처럼 나눠 적을 수도 있어요. <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu>
 [^sched]: 노드의 실제 사용량이 아주 낮아도 예약의 합이 노드 용량을 넘으면 스케줄러는 그 노드에 파드를 놓지 않아요. 나중에 사용량이 오를 때 노드가 모자라지 않게 하려는 것이에요. <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-pods-with-resource-requests-are-scheduled>
 [^over]: 노드에 남는 자원이 있으면 컨테이너가 requests보다 더 쓰는 것은 허용돼요. <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits>
 [^weight]: CPU requests는 보통 무게로 쓰여요. 여러 컨테이너가 CPU를 다툴 때 requests가 큰 쪽이 CPU 시간을 더 받아요. 나누는 양은 대략 그 비율을 따라요. <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-kubernetes-applies-resource-requests-and-limits>
-[^throttle]: CPU limits는 커널이 시간 조각마다 넘었는지 보고 넘었으면 다음까지 기다리게 하는 방식으로 지켜져요. <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-kubernetes-applies-resource-requests-and-limits>
+[^throttle]: CPU limits는 커널이 정해 둔 기간(보통 0.1초)마다 쓴 양을 세고 넘었으면 다음 기간까지 기다리게 하는 방식으로 지켜져요. 스케줄러가 프로세스를 번갈아 돌리는 시간 조각과는 다른 기간이에요. <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-kubernetes-applies-resource-requests-and-limits>
 [^oom]: 컨테이너가 메모리 한도보다 더 많이 받으려 하면 리눅스 커널의 메모리 부족 처리가 나서서 보통 그 컨테이너 안에서 메모리를 받으려던 프로세스를 끝내요. 그 프로세스가 컨테이너의 첫 프로세스이고 다시 시작하도록 되어 있으면 쿠버네티스가 컨테이너를 다시 시작해요. 같은 문서 같은 절.
 [^copy]: <https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits>
 [^qos]: <https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/>
