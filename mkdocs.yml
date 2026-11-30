@@ -112,6 +112,16 @@ nav:
         - 6. 메모리가 모자랄 때, 스왑과 OOM 킬러: os/06-out-of-memory.md
         - 7. 파일 쓰기와 fsync, 쓴 글이 디스크에 닿는 때: os/07-file-write.md
         - 8. 기다리는 일 다루기, 블로킹과 이벤트 루프: os/08-waiting-io.md
+      - 2단계 · 데이터베이스:
+        - database/index.md
+        - 1. 테이블과 SQL, 무엇을 원하는지만 말하기: database/01-table-sql.md
+        - 2. 기본 키와 조인, 표를 나누고 번호로 다시 잇기: database/02-keys-join.md
+        - 3. 인덱스, 손님 번호 순으로 따로 적어 둔 안내: database/03-index.md
+        - 4. 실행 계획, 데이터베이스가 SQL을 푸는 길을 고르는 법: database/04-query-plan.md
+        - 5. 트랜잭션, 여러 일을 한 묶음으로 처리하기: database/05-transaction.md
+        - 6. 로그 먼저 쓰기(WAL), 커밋한 주문이 정전에도 남는 까닭: database/06-wal.md
+        - 7. 동시에 고치기, 잠금과 격리: database/07-locks-isolation.md
+        - 8. 복제와 백업, 장부를 다른 컴퓨터와 다른 때에 남겨 두기: database/08-replication-backup.md
       - 3단계 · Elasticsearch:
         - elasticsearch/index.md
         - 1. 역색인, 검색 엔진이 낱말에서 글로 가는 목록: elasticsearch/01-inverted-index.md

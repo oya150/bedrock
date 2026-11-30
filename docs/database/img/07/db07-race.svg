@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="390.888pt" height="230.5944pt" viewBox="0 0 390.888 230.5944" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T22:35:31.835165</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 230.5944 
+L 390.888 230.5944 
+L 390.888 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18 212.5944 
+L 372.888 212.5944 
+L 372.888 18 
+L 18 18 
+L 18 212.5944 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 28.044 44.6112 
+L 68.22 44.6112 
+L 68.22 20.66112 
+L 28.044 20.66112 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #e9ecef; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 71.568 44.6112 
+L 178.704 44.6112 
+L 178.704 20.66112 
+L 71.568 20.66112 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #e9ecef; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 182.052 44.6112 
+L 289.188 44.6112 
+L 289.188 20.66112 
+L 182.052 20.66112 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #e9ecef; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 292.536 44.6112 
+L 366.192 44.6112 
+L 366.192 20.66112 
+L 292.536 20.66112 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #e9ecef; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 28.044 71.88768 
+L 68.22 71.88768 
+L 68.22 47.9376 
+L 28.044 47.9376 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 71.568 71.88768 
+L 178.704 71.88768 
+L 178.704 47.9376 
+L 71.568 47.9376 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 182.052 71.88768 
+L 289.188 71.88768 
+L 289.188 47.9376 
+L 182.052 47.9376 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #ffffff; stroke: #c9ccd1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 292.536 71.88768 
+L 366.192 71.88768 
+L 366.192 47.9376 
+L 292.536 47.9376 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 28.044 99.16416 
+L 68.22 99.16416 
+L 68.22 75.21408 
+L 28.044 75.21408 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 71.568 99.16416 
+L 178.704 99.16416 
+L 178.704 75.21408 
+L 71.568 75.21408 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #ffffff; stroke: #c9ccd1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 182.052 99.16416 
+L 289.188 99.16416 
+L 289.188 75.21408 
+L 182.052 75.21408 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 292.536 99.16416 
+L 366.192 99.16416 
+L 366.192 75.21408 
+L 292.536 75.21408 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 28.044 126.44064 
+L 68.22 126.44064 
+L 68.22 102.49056 
+L 28.044 102.49056 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 71.568 126.44064 
+L 178.704 126.44064 
+L 178.704 102.49056 
+L 71.568 102.49056 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 182.052 126.44064 
+L 289.188 126.44064 
+L 289.188 102.49056 
+L 182.052 102.49056 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #ffffff; stroke: #c9ccd1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 292.536 126.44064 
+L 366.192 126.44064 
+L 366.192 102.49056 
+L 292.536 102.49056 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 28.044 153.71712 
+L 68.22 153.71712 
+L 68.22 129.76704 
+L 28.044 129.76704 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 71.568 153.71712 
+L 178.704 153.71712 
+L 178.704 129.76704 
+L 71.568 129.76704 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 182.052 153.71712 
+L 289.188 153.71712 
+L 289.188 129.76704 
+L 182.052 129.76704 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #ffffff; stroke: #c9ccd1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 292.536 153.71712 
+L 366.192 153.71712 
+L 366.192 129.76704 
+L 292.536 129.76704 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 28.044 180.9936 
+L 68.22 180.9936 
+L 68.22 157.04352 
+L 28.044 157.04352 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 71.568 180.9936 
+L 178.704 180.9936 
+L 178.704 157.04352 
+L 71.568 157.04352 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #ffffff; stroke: #c9ccd1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 182.052 180.9936 
+L 289.188 180.9936 
+L 289.188 157.04352 
+L 182.052 157.04352 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 292.536 180.9936 
+L 366.192 180.9936 
+L 366.192 157.04352 
+L 292.536 157.04352 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 28.044 208.27008 
+L 68.22 208.27008 
+L 68.22 184.32 
+L 28.044 184.32 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 71.568 208.27008 
+L 178.704 208.27008 
+L 178.704 184.32 
+L 71.568 184.32 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #ffffff; stroke: #c9ccd1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 182.052 208.27008 
+L 289.188 208.27008 
+L 289.188 184.32 
+L 182.052 184.32 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fbe3dc; stroke: #e4572e; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 292.536 208.27008 
+L 366.192 208.27008 
+L 366.192 184.32 
+L 292.536 184.32 
+z
+" clip-path="url(#p85360bcaa9)" style="fill: #fffdf5; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="48.132" y="36.245535" transform="rotate(-0 48.132 36.245535)">걸음</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="125.136" y="36.278191" transform="rotate(-0 125.136 36.278191)">서연</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="235.62" y="36.222332" transform="rotate(-0 235.62 36.222332)">준호</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="329.364" y="36.278191" transform="rotate(-0 329.364 36.278191)">식빵 재고</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="48.132" y="63.498812" transform="rotate(-0 48.132 63.498812)">1</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="125.136" y="63.554671" transform="rotate(-0 125.136 63.554671)">읽기 1</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="329.364" y="63.498812" transform="rotate(-0 329.364 63.498812)">1</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="48.132" y="90.775292" transform="rotate(-0 48.132 90.775292)">2</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #e4572e; font: 700 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="235.62" y="90.831151" transform="rotate(-0 235.62 90.831151)">읽기 1</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="329.364" y="90.775292" transform="rotate(-0 329.364 90.775292)">1</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="48.132" y="118.051772" transform="rotate(-0 48.132 118.051772)">3</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="125.136" y="118.107631" transform="rotate(-0 125.136 118.107631)">주문 · 0 쓰기</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="329.364" y="118.051772" transform="rotate(-0 329.364 118.051772)">0</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="48.132" y="145.328252" transform="rotate(-0 48.132 145.328252)">4</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="125.136" y="145.328252" transform="rotate(-0 125.136 145.328252)">COMMIT</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="329.364" y="145.328252" transform="rotate(-0 329.364 145.328252)">0</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="48.132" y="172.604732" transform="rotate(-0 48.132 172.604732)">5</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #e4572e; font: 700 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="235.62" y="172.660591" transform="rotate(-0 235.62 172.660591)">주문 · 0 쓰기</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #e4572e; font: 700 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="329.364" y="172.604732" transform="rotate(-0 329.364 172.604732)">0</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="48.132" y="199.881212" transform="rotate(-0 48.132 199.881212)">6</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #e4572e; font: 700 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="235.62" y="199.881212" transform="rotate(-0 235.62 199.881212)">COMMIT</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #222222; font: 11px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="329.364" y="199.881212" transform="rotate(-0 329.364 199.881212)">0</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p85360bcaa9">
+   <rect x="18" y="18" width="354.888" height="194.5944"/>
+  </clipPath>
+ </defs>
+</svg>
