@@ -91,6 +91,11 @@ nav:
         - ai/index.md
         - 1. 다음 낱말 맞히기, 휴대폰 자판과 챗봇이 하는 일: ai/01-next-word.md
         - 2. 토큰, 챗봇이 글을 자르는 조각: ai/02-tokens.md
+        - 3. 임베딩, 비슷한 낱말을 가까이 두는 숫자: ai/03-embeddings.md
+        - 4. 어텐션과 트랜스포머, 앞 글에서 중요한 말에 무게를 더 주기: ai/04-attention.md
+        - 5. 학습, 틀린 만큼 숫자를 조금씩 고치기: ai/05-training.md
+        - 6. 환각, 챗봇이 그럴듯하게 틀리는 까닭: ai/06-hallucination.md
+        - 7. RAG, 챗봇이 찾아 읽고 답하는 방법: ai/07-rag.md
       - 2단계 · 네트워크:
         - network/index.md
         - 1. 포트, 한 컴퓨터 안에서 프로그램을 찾아가는 번호: network/01-ports.md

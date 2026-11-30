@@ -42,7 +42,7 @@ ANSWER = ["따뜻한", "국수", "어때요?"]
 
 
 def chat(ax, step):
-    label(ax, 0.6 + 1.3, 6.1, "물음", fs=10.5, color=INK)
+    label(ax, 0.6 + 1.3, 6.1, "질문", fs=10.5, color=INK)
     label(ax, 3.7 + 2.3, 6.1, "챗봇의 답", fs=10.5, color=INK)
     for r in range(3):
         y = 4.8 - r * 1.2
