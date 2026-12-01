@@ -132,6 +132,16 @@ nav:
         - 6. 고장 알아채기, 죽었는지 느린지 모를 때: distributed/06-failure-detection.md
         - 7. 합의, 과반이 정하기: distributed/07-consensus.md
         - 8. 갈라졌을 때 고르기, 일관성과 가용성: distributed/08-partition-choice.md
+      - 2단계 · 동시성:
+        - concurrency/index.md
+        - 1. 임계 구역, 한 번에 하나만 들어가는 구간: concurrency/01-critical-section.md
+        - 2. 락, 열쇠를 쥔 스레드만 들어가요: concurrency/02-lock.md
+        - 3. 교착 상태, 서로의 열쇠를 기다려요: concurrency/03-deadlock.md
+        - 4. 기다리고 깨우기, 큐로 일 넘기기: concurrency/04-wait-notify.md
+        - 5. 락 없이 고치기, 비교하고 바꾸기: concurrency/05-atomic-cas.md
+        - 6. 가시성, 쓴 값이 다른 스레드에 보이는 때: concurrency/06-visibility.md
+        - 7. 스레드 풀, 일꾼을 미리 두고 돌려써요: concurrency/07-thread-pool.md
+        - 8. async와 await, 스레드 하나로 번갈아 하기: concurrency/08-async-await.md
       - 3단계 · Elasticsearch:
         - elasticsearch/index.md
         - 1. 역색인, 검색 엔진이 낱말에서 글로 가는 목록: elasticsearch/01-inverted-index.md
