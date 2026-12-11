@@ -114,14 +114,14 @@ nav:
         - 8. 기다리는 일 다루기, 블로킹과 이벤트 루프: os/08-waiting-io.md
       - 2단계 · 데이터베이스:
         - database/index.md
-        - 1. 테이블과 SQL, 무엇을 원하는지만 말하기: database/01-table-sql.md
-        - 2. 기본 키와 조인, 표를 나누고 번호로 다시 잇기: database/02-keys-join.md
-        - 3. 인덱스, 손님 번호 순으로 따로 적어 둔 안내: database/03-index.md
-        - 4. 실행 계획, 데이터베이스가 SQL을 푸는 길을 고르는 법: database/04-query-plan.md
-        - 5. 트랜잭션, 여러 일을 한 묶음으로 처리하기: database/05-transaction.md
-        - 6. 로그 먼저 쓰기(WAL), 커밋한 주문이 정전에도 남는 까닭: database/06-wal.md
-        - 7. 동시에 고치기, 잠금과 격리: database/07-locks-isolation.md
-        - 8. 복제와 백업, 장부를 다른 컴퓨터와 다른 때에 남겨 두기: database/08-replication-backup.md
+        - 1. 테이블과 SQL, 원하는 것만 말하기: database/01-table-sql.md
+        - 2. 기본 키와 조인, 한 곳에 적고 이어서 읽기: database/02-keys-join.md
+        - 3. 인덱스, 한 행을 빨리 찾는 목록: database/03-index.md
+        - 4. 실행 계획, SQL을 풀 길 고르기: database/04-query-plan.md
+        - 5. 트랜잭션, 다 되거나 하나도 안 되게 묶기: database/05-transaction.md
+        - 6. 로그 먼저 쓰기(WAL), 커밋한 일이 정전 뒤에도 남는 까닭: database/06-wal.md
+        - 7. 잠금과 격리 수준, 같은 행을 동시에 고칠 때: database/07-locks-isolation.md
+        - 8. 복제와 백업, 데이터를 다른 곳에 한 벌 더 두기: database/08-replication-backup.md
       - 2단계 · 분산 시스템:
         - distributed/index.md
         - 1. 답이 오지 않을 때, 네트워크 너머로 부르면 생기는 셋째 결과: distributed/01-unknown-result.md
