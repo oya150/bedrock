@@ -45,14 +45,14 @@ def shared(ax):
 # ── 그림 2: 임계 구역은 읽기부터 쓰기까지 ───────────────────────────────
 def section(ax):
     lines = ["def work():", "    global count", "    value = count", "    time.sleep(0.001)", "    count = value + 1"]
-    ax.add_patch(Rectangle((0.3, 0.3), 8.6, 4.3, fc=PAPER, ec=INK, lw=1.2))
+    ax.add_patch(Rectangle((0.3, 0.2), 6.6, 4.4, fc=PAPER, ec=INK, lw=1.2))
     for k, s in enumerate(lines):
         y = 4.05 - k * 0.8
         ax.text(0.7, y, s, fontsize=12.5, family=MONO, ha="left", va="center", color="#222")
-    ax.add_patch(FancyBboxPatch((0.95, 0.6), 7.6, 2.05, boxstyle="round,pad=0.05", fc="none", ec=RED, lw=2.4))
-    label(ax, 9.4, 1.65, "임계 구역", fs=12, color=RED, bold=True, ha="left")
-    label(ax, 9.4, 2.45, "읽기", fs=10.5, color=INK, ha="left")
-    label(ax, 9.4, 0.85, "쓰기", fs=10.5, color=INK, ha="left")
+    ax.add_patch(FancyBboxPatch((1.4, 0.5), 4.5, 2.3, boxstyle="round,pad=0.05", fc="none", ec=RED, lw=2.4))
+    label(ax, 7.3, 1.65, "임계 구역", fs=12, color=RED, bold=True, ha="left")
+    label(ax, 7.3, 2.45, "읽기", fs=10.5, color=INK, ha="left")
+    label(ax, 7.3, 0.85, "쓰기", fs=10.5, color=INK, ha="left")
 
 
 # ── 그림 3: 세 단계가 덩어리째면 7, 섞이면 6 ───────────────────────────
@@ -98,6 +98,6 @@ def window(ax):
 
 if __name__ == "__main__":
     make(shared, "cc01-shared.svg", 0.3, 3.2)
-    make(section, "cc01-section.svg", 0.1, 4.9)
+    make(section, "cc01-section.svg", 0.0, 4.9)
     make(atomic, "cc01-atomic.svg", 0.6, 4.9)
     make(window, "cc01-window.svg", 0.0, 5.6)
