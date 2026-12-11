@@ -193,10 +193,10 @@ nav:
         - 30. 노드 고장, 죽은 노드의 파드가 옮겨 가는 길: kubernetes/30-node-failure.md
       - 3단계 · 서버 네트워크:
         - server-network/index.md
-        - 1. HTTPS와 TLS, 엿듣지 못하고 고치지 못하게: server-network/01-tls.md
-        - 2. 사설 주소와 NAT, 주소 하나를 여럿이 나눠 쓰기: server-network/02-nat.md
-        - 3. 방화벽, 들어올 수 있는 문만 열기: server-network/03-firewall.md
-        - 4. 로드밸런서, 서버 여러 대에 나눠 보내기: server-network/04-load-balancer.md
+        - 1. TLS와 HTTPS, 남이 읽거나 고치지 못하게 주고받기: server-network/01-tls.md
+        - 2. 사설 주소와 NAT, 바깥 주소 하나를 여럿이 나눠 쓰기: server-network/02-nat.md
+        - 3. 방화벽, 열어 둘 문만 고르기: server-network/03-firewall.md
+        - 4. 로드밸런서, 서버 여러 대에 요청 나누기: server-network/04-load-balancer.md
       - 3단계 · 보안:
         - security/index.md
         - 1. 디지털 서명, 고쳐 쓴 로그인 토큰이 들키는 까닭: security/01-signature.md

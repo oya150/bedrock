@@ -1,204 +1,173 @@
 """서버 네트워크 4편(로드밸런서) 그림. 실행: python lab/fig_sn04.py  → docs/server-network/img/04/*.svg
 
-예시는 빵집 서버 세 대(서버 1·2·3)와 그 앞의 로드밸런서 하나를 편 끝까지 잇는다.
-주소는 문서용 예시 대역(203.0.113.0/24)과 사설 대역(10.0.0.0/8)만 쓴다.
-그림 안 글씨는 낱말과 숫자만 둔다.
+예시는 이 편 안에서만 쓴다. 로드밸런서 203.0.113.10 뒤에 server1~3(10.0.0.11~13)이 있다.
+그림 안 글씨는 낱말과 숫자만 둔다. 강조색은 빨강 하나.
+화살표는 이 편에서 "요청이 가는 길" 하나로만 쓴다. 헬스 체크 요청은 점선 화살표.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "es"))
-from figkit import GREY, INK, LIGHT, NOTE, PINK, RED, arrow, box, canvas, cell, cylinder, label, outdir, save  # noqa: E402
+from figkit import GREY, INK, LIGHT, PAPER, PINK, RED, arrow, box, canvas, cylinder, label, outdir, save  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, Rectangle  # noqa: E402
 
 OUT = outdir("04", "server-network")
+MONO = ["Menlo", "Consolas", "DejaVu Sans Mono", "monospace"]
 
 
-def make(draw, name, w=12, h=6, y0=0.0, size=7.2):
-    """가로 0~w, 세로 y0~h 만 남겨 그린다. 빈 아래쪽이 남지 않게."""
-    fig, ax = canvas(size, size * (h - y0) / w, w, h)
-    ax.set_ylim(y0, h)
-    ax.add_patch(Rectangle((0, y0), w, h - y0, fill=False, ec="none"))
+def make(draw, name, w, y0, y1):
+    fig, ax = canvas(0.6 * w, 0.6 * (y1 - y0), w, y1)
+    ax.set_ylim(y0, y1)
+    ax.add_patch(Rectangle((0, y0), w, y1 - y0, fill=False, ec="none"))
     draw(ax)
     save(fig, OUT, name)
 
 
-def phone(ax, x, y, hot=False):
-    ax.add_patch(Rectangle((x, y), 0.45, 0.75, fc=PINK if hot else "white", ec=RED if hot else INK, lw=1.4))
-    ax.plot([x + 0.15, x + 0.3], [y + 0.1, y + 0.1], color=RED if hot else INK, lw=1.2)
-
-
-def server(ax, x, y, name, sub="", hot=False, dead=False, w=2.2, h=0.8):
-    if dead:
-        ax.add_patch(Rectangle((x, y), w, h, fc="white", ec=RED, lw=1.8, ls="--"))
-        label(ax, x + w / 2, y + h / 2 + (0.13 if sub else 0), name, fs=11.5, color=RED)
+def node(ax, x, y, name, sub=None, w=2.4, h=0.9, hot=False, dim=False, dashed=False):
+    fc = PINK if hot else (LIGHT if dim else PAPER)
+    ec = RED if hot else (GREY if dim else INK)
+    color = RED if hot else (GREY if dim else "#222")
+    box(ax, x, y, w, h, fc=fc, ec=ec, lw=2.0 if hot else 1.5)
+    if dashed:
+        ax.patches[-1].set_linestyle("--")
+    if sub:
+        label(ax, x + w / 2, y + h * 0.66, name, fs=11, bold=True, color=color)
+        label(ax, x + w / 2, y + h * 0.28, sub, fs=9.5, family=MONO, color=color)
     else:
-        cell(ax, x, y, w, h, "", hot=hot)
-        label(ax, x + w / 2, y + h / 2 + (0.13 if sub else 0), name, fs=11.5, color=RED if hot else "#222", bold=hot)
-    if sub:
-        label(ax, x + w / 2, y + h / 2 - 0.2, sub, fs=9, color=RED if hot else INK)
+        label(ax, x + w / 2, y + h / 2, name, fs=11, bold=True, color=color)
 
 
-def lb(ax, x, y, sub="", hot=False, w=2.3, h=1.0):
-    box(ax, x, y, w, h, fc=PINK if hot else NOTE, ec=RED if hot else INK)
-    label(ax, x + w / 2, y + h / 2 + (0.15 if sub else 0), "로드밸런서", fs=11.5, color=RED if hot else "#222", bold=True)
-    if sub:
-        label(ax, x + w / 2, y + h / 2 - 0.22, sub, fs=9.5, color=RED if hot else INK)
+def dashed_arrow(ax, a, b, color=INK, lw=1.4, ms=12):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=ms, color=color, lw=lw, ls="--"))
 
 
-SY = [4.4, 2.6, 0.8]  # 서버 1·2·3 아래쪽 y
+def mark(ax, x, y, ok, hot=False):
+    label(ax, x, y, "✓" if ok else "✗", fs=16, bold=True, color=RED if hot else INK)
 
 
-# ── 그림 1: 서버 한 대에 몰려요 ────────────────────────────────────
-def before(ax):
-    for k in range(6):
-        y = 0.4 + k * 0.85
-        phone(ax, 0.6, y)
-        arrow(ax, (1.15, y + 0.38), (7.3, 2.95), color=INK, ms=11, lw=1.2)
-    server(ax, 7.4, 2.5, "빵집 서버", hot=True, w=2.6, h=0.9)
-    label(ax, 8.7, 1.9, "멈춤", fs=12.5, color=RED, bold=True)
+SERVERS = [("server1", "10.0.0.11"), ("server2", "10.0.0.12"), ("server3", "10.0.0.13")]
 
 
-# ── 그림 2: 앞에 로드밸런서 ───────────────────────────────────────
+# ── 그림 1: 부르는 쪽은 로드밸런서 주소 하나만 안다 ──────────────────
 def front(ax):
-    for k, y in enumerate([4.3, 2.65, 1.0]):
-        phone(ax, 0.5, y)
-        arrow(ax, (1.05, y + 0.38), (3.55, 3.0), color=INK, ms=11, lw=1.3)
-    lb(ax, 3.65, 2.5, "203.0.113.10", hot=True)
-    for k, y in enumerate(SY):
-        server(ax, 8.6, y, f"서버 {k + 1}", f"10.0.0.1{k + 1}")
-        arrow(ax, (6.05, 3.0), (8.5, y + 0.4), color=INK, ms=12, lw=1.4)
-
-
-# ── 그림 3: 라운드 로빈 ───────────────────────────────────────────
-def rr(ax):
-    label(ax, 0.9, 2.95, "주문", fs=11, color=INK)
-    label(ax, 0.9, 1.35, "서버", fs=11, color=INK)
-    for k in range(6):
-        x = 1.8 + k * 1.6
-        hot = k == 3
-        cell(ax, x, 2.6, 1.2, 0.7, str(k + 1), hot=hot, fs=12)
-        arrow(ax, (x + 0.6, 2.55), (x + 0.6, 1.8), color=RED if hot else INK, ms=11, lw=1.4)
-        cell(ax, x, 1.0, 1.2, 0.7, str(k % 3 + 1), hot=hot, fs=12)
-
-
-# ── 그림 4: 최소 연결 ─────────────────────────────────────────────
-def least(ax):
-    cell(ax, 0.3, 2.65, 1.6, 0.7, "새 주문", fs=11.5)
-    arrow(ax, (2.0, 3.0), (3.0, 3.0), color=INK, ms=12, lw=1.4)
-    lb(ax, 3.1, 2.5)
-    busy = [3, 1, 0]
-    for k, y in enumerate(SY):
-        hot = k == 2
-        server(ax, 7.0, y, f"서버 {k + 1}", hot=hot)
-        for j in range(busy[k]):
-            ax.add_patch(Rectangle((9.4 + j * 0.55, y + 0.15), 0.45, 0.5, fc=LIGHT, ec=INK, lw=1.0))
-        label(ax, 11.4, y + 0.4, str(busy[k]), fs=13, color=RED if hot else INK, bold=hot)
-        arrow(ax, (5.5, 3.0), (6.9, y + 0.4), color=RED if hot else GREY, ms=13 if hot else 10, lw=2.0 if hot else 1.0)
-    label(ax, 10.15, 5.55, "처리 중", fs=10.5, color=INK)
-
-
-# ── 그림 5·6: 건강 확인 ───────────────────────────────────────────
-def health1(ax):
-    lb(ax, 0.6, 2.5)
-    for k, y in enumerate(SY):
-        dead = k == 1
-        ax.add_patch(FancyArrowPatch(
-            (3.0, 3.0), (5.9, y + 0.4), arrowstyle="-|>", mutation_scale=11, color=INK, lw=1.2, ls="--"))
-        server(ax, 6.0, y, f"서버 {k + 1}", dead=dead)
-        if dead:
-            label(ax, 9.3, y + 0.4, "✗", fs=17, color=RED, bold=True)
-        else:
-            label(ax, 9.3, y + 0.4, "✓", fs=15, color=INK, bold=True)
-            label(ax, 10.6, y + 0.4, "괜찮아요", fs=10.5, color=INK)
-    label(ax, 4.2, 4.5, "/health", fs=11, color=INK)
-
-
-def health2(ax):
-    cell(ax, 0.2, 2.65, 1.6, 0.7, "새 주문", fs=11.5)
-    arrow(ax, (1.9, 3.0), (2.9, 3.0), color=INK, ms=12, lw=1.4)
-    lb(ax, 3.0, 2.5)
-    label(ax, 4.15, 1.95, "목록", fs=10, color=INK)
     for k in range(3):
-        x = 2.75 + k * 0.95
-        cell(ax, x, 1.2, 0.85, 0.55, str(k + 1), dim=k == 1, fs=11)
-    ax.plot([2.75 + 0.95 + 0.05, 2.75 + 0.95 + 0.8], [1.47, 1.47], color=RED, lw=2.4)
-    for k, y in enumerate(SY):
-        dead = k == 1
-        if dead:
-            ax.add_patch(Rectangle((7.4, y), 2.2, 0.8, fc="white", ec=GREY, lw=1.4, ls="--"))
-            label(ax, 8.5, y + 0.4, "서버 2", fs=11.5, color=GREY)
+        y = 3.0 - k * 1.3
+        node(ax, 0.2, y, "브라우저", w=2.2, h=0.8)
+        arrow(ax, (2.5, y + 0.4), (4.4, 1.85), ms=12, lw=1.4)
+    node(ax, 4.5, 1.4, "로드밸런서", "203.0.113.10", w=2.8, h=1.0, hot=True)
+    for k, (name, ip) in enumerate(SERVERS):
+        y = 3.0 - k * 1.3
+        node(ax, 9.3, y, name, ip, w=2.6, h=0.9)
+        arrow(ax, (7.4, 1.9), (9.2, y + 0.45), ms=12, lw=1.4)
+    ax.plot([8.3, 8.3], [0.0, 4.2], color=GREY, lw=1.2, ls="--")
+    label(ax, 6.2, 4.4, "바깥", fs=10.5, color=INK)
+    label(ax, 10.6, 4.4, "사설 주소", fs=10.5, color=INK)
+
+
+# ── 그림 2: 맡은 연결이 가장 적은 서버로 ────────────────────────────
+def least(ax):
+    node(ax, 0.2, 1.55, "새 요청", w=1.9, h=0.8)
+    node(ax, 2.9, 1.5, "로드밸런서", w=2.6, h=0.9)
+    arrow(ax, (2.2, 1.95), (2.8, 1.95), ms=12, lw=1.4)
+    counts = [3, 1, 0]
+    for k, ((name, _), n) in enumerate(zip(SERVERS, counts)):
+        y = 3.0 - k * 1.3
+        hot = n == 0
+        node(ax, 7.0, y, name, w=2.2, h=0.8, hot=hot)
+        for j in range(n):
+            ax.add_patch(Rectangle((9.5 + j * 0.55, y + 0.15), 0.45, 0.5, fc=LIGHT, ec=INK, lw=1.2))
+        label(ax, 9.5 + 3 * 0.55 + 0.2, y + 0.4, f"연결 {n}", fs=10.5, ha="left",
+              color=RED if hot else "#222", bold=hot)
+        arrow(ax, (5.6, 1.95), (6.9, y + 0.4), color=RED if hot else GREY, lw=2.0 if hot else 1.2, ms=12)
+
+
+# ── 그림 3: 헬스 체크에 답이 없는 서버를 목록에서 뺀다 ────────────────
+def health(ax):
+    node(ax, 0.2, 2.3, "로드밸런서", w=2.6, h=0.9)
+    # 목록
+    label(ax, 1.5, 1.55, "목록", fs=10.5, color=INK)
+    for k, (name, _) in enumerate(SERVERS):
+        x = 0.1 + k * 0.95
+        out = k == 1
+        ax.add_patch(Rectangle((x, 0.6), 0.85, 0.6, fc=PINK if out else "white", ec=RED if out else INK,
+                               lw=2.0 if out else 1.2))
+        label(ax, x + 0.425, 0.9, str(k + 1), fs=11, color=RED if out else "#222", bold=out)
+        if out:
+            ax.plot([x + 0.05, x + 0.8], [0.65, 1.15], color=RED, lw=2.2)
+    for k, (name, ip) in enumerate(SERVERS):
+        y = 3.6 - k * 1.5
+        down = k == 1
+        node(ax, 7.6, y, name, ip, w=2.6, h=0.9, dim=down, dashed=down)
+        dashed_arrow(ax, (2.9, 2.9), (7.5, y + 0.6), color=GREY)
+        if down:
+            mark(ax, 10.7, y + 0.45, False, hot=True)
+            label(ax, 11.1, y + 0.45, "답 없음", fs=10.5, ha="left", color=RED, bold=True)
         else:
-            server(ax, 7.4, y, f"서버 {k + 1}")
-            arrow(ax, (5.4, 3.0), (7.3, y + 0.4), color=INK, ms=13, lw=1.6)
+            arrow(ax, (2.9, 2.55), (7.5, y + 0.25), ms=12, lw=1.5)
+            mark(ax, 10.7, y + 0.45, True)
+    label(ax, 5.0, 4.35, "/health", fs=10.5, family=MONO, color=INK)
 
 
-# ── 그림 7: 장바구니를 어디에 두나 ────────────────────────────────
-def cart(ax):
-    ax.plot([6.0, 6.0], [0.2, 6.3], color=GREY, lw=1.2, ls="--")
-    label(ax, 3.0, 6.0, "서버 메모리에 담기", fs=12, bold=True)
-    label(ax, 9.0, 6.0, "장부에 담기", fs=12, bold=True)
-    reqs = [("담기 크루아상 2", 4.6), ("주문하기", 2.2)]
-    for k, (r, y) in enumerate(reqs):
-        cell(ax, 0.2, y + 0.15, 2.4, 0.6, r, fs=10)
-        arrow(ax, (2.65, y + 0.45), (3.25, y + 0.45), color=INK, ms=11, lw=1.3)
-        box(ax, 3.35, y - 0.55, 2.3, 1.55, fc=NOTE)
-        label(ax, 4.5, y + 0.75, f"서버 {k + 1}", fs=11, bold=True)
-        if k == 0:
-            cell(ax, 3.55, y - 0.35, 1.9, 0.6, "크루아상 2", fs=10.5)
-        else:
-            ax.add_patch(Rectangle((3.55, y - 0.35), 1.9, 0.6, fc="white", ec=RED, lw=2.0, ls="--"))
-            label(ax, 4.5, y - 0.05, "?", fs=13, color=RED, bold=True)
-    for k, x in enumerate([6.6, 9.4]):
-        box(ax, x, 4.4, 2.0, 1.0, fc=NOTE)
-        label(ax, x + 1.0, 4.9, f"서버 {k + 1}", fs=11, bold=True)
-        arrow(ax, (x + 1.0, 4.3), (9.0 + (k - 0.5) * 0.9, 3.0), color=INK, ms=11, lw=1.4)
-    cylinder(ax, 7.9, 0.7, 2.2, 1.6, "", fc=NOTE)
-    label(ax, 9.0, 2.75, "주문 장부", fs=11, bold=True)
-    cell(ax, 8.05, 1.1, 1.9, 0.6, "크루아상 2", hot=True, fs=10.5)
+# ── 그림 4: 로그인 상태를 서버 메모리에 둘 때와 저장소에 둘 때 ─────────
+def session(ax):
+    label(ax, 3.1, 4.45, "서버 메모리에", fs=11.5, bold=True)
+    label(ax, 10.1, 4.45, "따로 저장소에", fs=11.5, bold=True)
+    ax.plot([6.6, 6.6], [0.0, 4.6], color=GREY, lw=1.2, ls="--")
+    # 왼쪽
+    for k, (name, req, mem, hot) in enumerate([("server1", "요청 1", "로그인함", False),
+                                               ("server2", "요청 2", "?", True)]):
+        y = 2.7 - k * 2.0
+        label(ax, 0.6, y + 0.8, req, fs=10.5, color=INK)
+        arrow(ax, (0.2, y + 0.5), (1.7, y + 0.5), ms=12, lw=1.4)
+        box(ax, 1.8, y - 0.3, 4.2, 1.6, fc=PAPER, ec=INK, lw=1.5)
+        label(ax, 2.7, y + 0.5, name, fs=11, bold=True)
+        box(ax, 3.8, y + 0.05, 1.9, 0.9, fc=PINK if hot else "white", ec=RED if hot else INK,
+            lw=2.0 if hot else 1.2)
+        if hot:
+            ax.patches[-1].set_linestyle("--")
+        label(ax, 4.75, y + 0.5, mem, fs=11 if not hot else 14, color=RED if hot else "#222", bold=hot)
+    # 오른쪽
+    for k, name in enumerate(["server1", "server2"]):
+        y = 3.2 - k * 1.3
+        node(ax, 7.2, y, name, w=2.2, h=0.8)
+        ax.plot([9.5, 10.9], [y + 0.4, 1.9], color=INK, lw=1.4)
+    cylinder(ax, 11.0, 1.2, 2.2, 1.3, "저장소")
+    label(ax, 12.1, 1.85, "로그인함", fs=11, color=RED, bold=True)
 
 
-# ── 그림 8: L4와 L7 ───────────────────────────────────────────────
-def note(ax, x, y, top, bottom, hide_bottom, hot_bottom=False):
-    box(ax, x, y, 2.6, 1.2, fc="white", ec=INK, lw=1.4)
-    label(ax, x + 1.3, y + 0.88, top, fs=10.5)
-    if hide_bottom:
-        ax.add_patch(Rectangle((x + 0.2, y + 0.12), 2.2, 0.45, fc=LIGHT, ec=GREY, lw=1.0))
-        label(ax, x + 1.3, y + 0.34, "내용", fs=10, color=GREY)
-    else:
-        cell(ax, x + 0.2, y + 0.12, 2.2, 0.45, bottom, hot=hot_bottom, fs=10.5)
-
-
+# ── 그림 5: L4는 주소와 포트만, L7은 경로까지 본다 ────────────────────
 def layer(ax):
-    ax.plot([0.2, 11.8], [3.6, 3.6], color=GREY, lw=1.2, ls="--")
     # 위: L4
-    label(ax, 0.3, 6.6, "L4", fs=13, ha="left", bold=True)
-    note(ax, 0.4, 4.6, "주소·포트", "", True)
-    arrow(ax, (3.1, 5.2), (4.1, 5.2), color=INK, ms=12, lw=1.4)
-    lb(ax, 4.2, 4.7)
-    for k, y in enumerate([6.0, 5.0, 4.0]):
-        server(ax, 8.6, y, f"서버 {k + 1}", w=1.9, h=0.6)
-        arrow(ax, (6.6, 5.2), (8.5, y + 0.3), color=GREY, ms=10, lw=1.0)
+    label(ax, 0.2, 4.6, "L4", fs=13, bold=True, ha="left")
+    box(ax, 0.2, 3.1, 3.6, 1.1, fc="white", ec=INK, lw=1.3)
+    label(ax, 2.0, 3.85, "203.0.113.10:443", fs=10.5, family=MONO)
+    ax.add_patch(Rectangle((0.5, 3.25), 3.0, 0.35, fc=LIGHT, ec="none"))
+    label(ax, 2.0, 3.42, "내용 안 봄", fs=9.5, color=INK)
+    node(ax, 4.6, 3.2, "로드밸런서", w=2.6, h=0.9)
+    arrow(ax, (3.9, 3.65), (4.5, 3.65), ms=12, lw=1.4)
+    for k in range(3):
+        y = 4.3 - k * 0.65
+        node(ax, 9.0, y - 0.25, f"server{k + 1}", w=2.2, h=0.5)
+        arrow(ax, (7.3, 3.65), (8.9, y), ms=10, lw=1.2, color=GREY)
+    ax.plot([0.2, 12.4], [2.45, 2.45], color=GREY, lw=1.2, ls="--")
     # 아래: L7
-    label(ax, 0.3, 3.1, "L7", fs=13, ha="left", bold=True)
-    note(ax, 0.4, 1.2, "주소·포트", "/order", False, hot_bottom=True)
-    arrow(ax, (3.1, 1.8), (4.1, 1.8), color=INK, ms=12, lw=1.4)
-    lb(ax, 4.2, 1.3, hot=True)
-    server(ax, 8.4, 2.3, "주문 화면", w=2.6, h=0.7)
-    server(ax, 8.4, 0.4, "주문 처리", hot=True, w=2.6, h=0.7)
-    ax.add_patch(FancyArrowPatch(
-        (6.6, 2.05), (8.3, 2.65), arrowstyle="-|>", mutation_scale=10, color=GREY, lw=1.2, ls="--"))
-    label(ax, 7.3, 2.65, "나머지", fs=11, color=INK)
-    arrow(ax, (6.6, 1.55), (8.3, 0.75), color=RED, ms=14, lw=2.2)
-    label(ax, 7.2, 0.85, "/order", fs=11, color=RED, bold=True)
+    label(ax, 0.2, 2.0, "L7", fs=13, bold=True, ha="left")
+    box(ax, 0.2, 0.45, 3.6, 1.1, fc="white", ec=INK, lw=1.3)
+    label(ax, 1.15, 1.0, "GET", fs=11, family=MONO)
+    label(ax, 1.75, 1.0, "/api/items", fs=11, family=MONO, color=RED, bold=True, ha="left")
+    node(ax, 4.6, 0.55, "로드밸런서", w=2.6, h=0.9)
+    arrow(ax, (3.9, 1.0), (4.5, 1.0), ms=12, lw=1.4)
+    node(ax, 9.0, 1.1, "API 서버", w=2.6, h=0.75, hot=True)
+    node(ax, 9.0, 0.0, "웹 서버", w=2.6, h=0.75)
+    arrow(ax, (7.3, 1.15), (8.9, 1.45), color=RED, ms=12, lw=2.0)
+    dashed_arrow(ax, (7.3, 0.85), (8.9, 0.4), color=GREY)
+    label(ax, 11.8, 0.38, "나머지", fs=10, ha="left", color=INK)
+    label(ax, 11.8, 1.48, "/api", fs=10, ha="left", family=MONO, color=RED, bold=True)
 
 
 if __name__ == "__main__":
-    make(before, "sn04-before.svg", h=5.7)
-    make(front, "sn04-front.svg", h=5.6, y0=0.5)
-    make(rr, "sn04-rr.svg", h=3.6, y0=0.7)
-    make(least, "sn04-least.svg", h=5.9, y0=0.5)
-    make(health1, "sn04-health-1.svg", h=5.6, y0=0.5)
-    make(health2, "sn04-health-2.svg", h=5.6, y0=0.5)
-    make(cart, "sn04-cart.svg", h=6.5)
-    make(layer, "sn04-layer.svg", h=7.0, y0=0.2)
+    make(front, "sn04-front.svg", 12.2, -0.1, 4.7)
+    make(least, "sn04-least.svg", 12.2, 0.2, 4.0)
+    make(health, "sn04-health.svg", 12.4, 0.4, 4.7)
+    make(session, "sn04-session.svg", 13.4, 0.1, 4.8)
+    make(layer, "sn04-layer.svg", 12.6, -0.2, 4.9)

@@ -1,172 +1,138 @@
 """서버 네트워크 2편 그림 만들기. 실행: python lab/fig_sn02.py  → docs/server-network/img/02/*.svg
 
-예시는 빵집 주문 앱. 손님 민지 휴대폰은 카페 와이파이 안에서 사설 주소 192.168.0.23 을 쓰고
-카페 공유기의 바깥 주소는 198.51.100.7 이다(네트워크 1편이 손님 휴대폰 주소로 쓴 값).
-빵집 서버(입구) 203.0.113.10:443, 같은 카페 친구 휴대폰 192.168.0.24, 둘 다 휴대폰 포트 51000.
-공유기가 고른 바깥 포트 40001, 40002. 빵집 안: 주문 처리 10.0.0.11(4편에서 세 대로 늘림), 장부 10.0.0.21,
-NAT 게이트웨이 203.0.113.20. 203.0.113.x 는 빵집만 쓴다.
-바깥: 결제 서버 192.0.2.50, 낯선 컴퓨터 192.0.2.23(3편과 같은 값).
-그림 안 글씨는 낱말과 숫자만 둔다(쉬운글-정책 5장).
+예시는 이 편 안에서만 쓴다. 집 안 노트북 192.168.0.23 이 공유기 198.51.100.7 을 거쳐
+서버 203.0.113.10:443 에 요청한다. 공유기는 바깥 포트 40001(둘째 노트북은 40002)을 고른다.
+클라우드 예시: 웹 서버 10.0.0.11, 데이터베이스 10.0.0.21, NAT 게이트웨이 203.0.113.20, 결제 API 203.0.113.50.
+그림 안 글씨는 낱말과 숫자만 둔다. 강조색은 빨강 하나.
+화살표는 이 편에서 "패킷이 가는 길" 하나로만 쓴다.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "es"))
-from figkit import GREY, INK, LIGHT, NOTE, PINK, RED, arrow, box, canvas, cell, label, outdir, save  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from figkit import GREY, INK, LIGHT, NOTE, PAPER, PINK, RED, arrow, box, canvas, label, outdir, save  # noqa: E402
+from matplotlib.patches import FancyArrowPatch  # noqa: E402
 
 OUT = outdir("02", "server-network")
-MONO = ["Menlo", "Apple SD Gothic Neo", "monospace"]
-
-PHONE, FRIEND, ROUTER, SHOP = "192.168.0.23", "192.168.0.24", "198.51.100.7", "203.0.113.10"
+MONO = ["Menlo", "Consolas", "DejaVu Sans Mono", "monospace"]
 
 
-def make(draw, name, y0, y1, w=12):
-    fig, ax = canvas(7.2 * w / 12, 0.6 * (y1 - y0), w, y1)
-    ax.set_ylim(y0, y1)
-    ax.add_patch(Rectangle((0, y0), w, y1 - y0, fill=False, ec="none"))
+def make(draw, name, w, h, y0=0.0):
+    fig, ax = canvas(0.6 * w, 0.6 * (h - y0), w, h)
+    ax.set_ylim(y0, h)
     draw(ax)
     save(fig, OUT, name)
 
 
-def node(ax, x, y, name, addr=None, w=2.4, h=1.0, hot=False, addr_hot=False, dim=False):
-    """컴퓨터 한 대. 이름 아래에 주소."""
-    box(ax, x, y, w, h, fc=PINK if hot else (LIGHT if dim else NOTE), ec=RED if hot else (GREY if dim else INK),
-        lw=2.0 if hot else 1.5)
-    c = RED if hot else (GREY if dim else "#222")
+def node(ax, x, y, name, addr=None, w=2.6, h=1.1, hot=False, dim=False):
+    ec = RED if hot else (GREY if dim else INK)
+    box(ax, x, y, w, h, fc=PINK if hot else (LIGHT if dim else PAPER), ec=ec, lw=2.0 if hot else 1.6)
+    color = RED if hot else (GREY if dim else "#222")
     if addr is None:
-        label(ax, x + w / 2, y + h / 2, name, fs=10.5, color=c, bold=hot)
-        return
-    label(ax, x + w / 2, y + h * 0.68, name, fs=10, color=c, bold=hot)
-    label(ax, x + w / 2, y + h * 0.3, addr, fs=9.5, family=MONO, color=RED if addr_hot else c, bold=addr_hot)
+        label(ax, x + w / 2, y + h / 2, name, fs=11.5, bold=True, color=color)
+    else:
+        label(ax, x + w / 2, y + h * 0.68, name, fs=11.5, bold=True, color=color)
+        label(ax, x + w / 2, y + h * 0.3, addr, fs=10, family=MONO, color=color)
 
 
-def tag(ax, x, y, src, dst, title=None, src_hot=False, dst_hot=False, w=5.6):
-    """연결 겉에 붙은 딱지: 보내는 곳 | 받는 곳."""
-    if title:
-        label(ax, x, y + 1.1, title, fs=10, ha="left", color=INK)
-    half = w / 2
-    cell(ax, x, y + 0.4, half, 0.4, "보내는 곳", fs=9, fc=LIGHT)
-    cell(ax, x + half, y + 0.4, half, 0.4, "받는 곳", fs=9, fc=LIGHT)
-    cell(ax, x, y, half, 0.4, src, hot=src_hot, fs=9.5)
-    cell(ax, x + half, y, half, 0.4, dst, hot=dst_hot, fs=9.5)
+def cross(ax, x, y, r=0.2):
+    ax.plot([x - r, x + r], [y - r, y + r], color=RED, lw=3)
+    ax.plot([x - r, x + r], [y + r, y - r], color=RED, lw=3)
 
 
-def table(ax, x, y, rows, hot=(), w=5.0, title="공유기 주소 바꿈 표"):
-    """NAT 표. rows=[(안쪽, 바깥 포트)]. 위에서 아래로."""
-    label(ax, x, y + 1.1, title, fs=10, ha="left", color=INK)
-    cell(ax, x, y + 0.4, w * 0.62, 0.4, "안쪽", fs=9, fc=LIGHT)
-    cell(ax, x + w * 0.62, y + 0.4, w * 0.38, 0.4, "바깥 포트", fs=9, fc=LIGHT)
-    for k, (a, b) in enumerate(rows):
-        yy = y - k * 0.4
-        cell(ax, x, yy, w * 0.62, 0.4, a, hot=k in hot, fs=9.5)
-        cell(ax, x + w * 0.62, yy, w * 0.38, 0.4, b, hot=k in hot, fs=9.5)
+def pair(ax, x, y, key, val, hot=False, gap=0.95):
+    """한글 낱말 + 고정폭 주소 한 줄. 한글은 본문 글꼴, 주소는 고정폭."""
+    label(ax, x, y, key, fs=10.5, ha="left", color=RED if hot else "#222", bold=hot)
+    label(ax, x + gap, y, val, fs=10.5, ha="left", family=MONO, color=RED if hot else "#222", bold=hot)
 
 
-# ── 1절: 같은 사설 주소가 여러 곳에 ─────────────────────────────
+def table(ax, x, y, rows, hot=(), w=5.6):
+    """NAT 표. rows = [(바깥 포트, 안쪽 주소:포트)]."""
+    h = 0.55 * len(rows) + 0.55
+    box(ax, x, y, w, h, fc=NOTE, ec=INK, lw=1.2, round_=False)
+    label(ax, x + 0.2, y + h - 0.3, "NAT 표", fs=10, ha="left", color=INK, bold=True)
+    for k, (outer, inner) in enumerate(rows):
+        yy = y + h - 0.85 - 0.55 * k
+        hot_ = k in hot
+        label(ax, x + 0.3, yy, f"{outer} → {inner}", fs=10.5, ha="left", family=MONO,
+              color=RED if hot_ else "#222", bold=hot_)
+
+
+# ── 그림 1: 두 집이 같은 사설 주소를 쓴다 ───────────────────────────
 def same(ax):
-    for x, place, pub in [(0.2, "카페", ROUTER), (8.0, "우리 집", "198.51.100.60")]:
-        box(ax, x, 0.6, 3.8, 4.2, fc="white", ec=GREY, lw=1.3, round_=False)
-        label(ax, x + 1.9, 4.45, place, fs=11, bold=True)
-        node(ax, x + 0.5, 3.0, "공유기", pub, w=2.8)
-        node(ax, x + 0.5, 1.0, "휴대폰", PHONE, w=2.8, addr_hot=True)
-        ax.plot([x + 1.9, x + 1.9], [2.0, 3.0], color=GREY, lw=1.5)
-    node(ax, 4.9, 3.0, "인터넷", w=2.2)
-    ax.plot([3.5, 4.9], [3.5, 3.5], color=GREY, lw=1.5)
-    ax.plot([7.1, 8.5], [3.5, 3.5], color=GREY, lw=1.5)
+    for x, name, pub in [(0.2, "집 A", "198.51.100.7"), (8.6, "집 B", "203.0.113.60")]:
+        box(ax, x, 0.2, 4.6, 3.6, fc="white", ec=GREY, lw=1.3)
+        label(ax, x + 0.3, 3.45, name, fs=11, ha="left", color=INK, bold=True)
+        node(ax, x + 1.0, 2.0, "공유기", pub)
+        node(ax, x + 1.0, 0.5, "노트북", "192.168.0.23", hot=True)
+        ax.plot([x + 2.3, x + 2.3], [1.65, 1.95], color=INK, lw=1.6)
+    box(ax, 5.6, 2.15, 2.2, 0.8, fc=LIGHT, ec=GREY, lw=1.3)
+    label(ax, 6.7, 2.55, "인터넷", fs=11.5, bold=True)
+    ax.plot([3.9, 5.5], [2.55, 2.55], color=INK, lw=1.6)
+    ax.plot([7.9, 9.5], [2.55, 2.55], color=INK, lw=1.6)
 
 
-# ── 2절: 나가는 요청의 보내는 곳을 바꿔요 ─────────────────────────
-def out(ax):
-    node(ax, 0.2, 3.7, "민지 휴대폰", PHONE, w=2.6)
-    node(ax, 4.8, 3.7, "카페 공유기", ROUTER, w=2.6, hot=True)
-    node(ax, 9.4, 3.7, "빵집 서버", SHOP, w=2.4)
-    arrow(ax, (2.9, 4.2), (4.7, 4.2), color=GREY, ms=12, lw=1.5)
-    arrow(ax, (7.5, 4.2), (9.3, 4.2), color=GREY, ms=12, lw=1.5)
-    tag(ax, 0.2, 2.0, f"{PHONE}:51000", f"{SHOP}:443", title="들어온 요청", w=5.4)
-    tag(ax, 6.4, 2.0, f"{ROUTER}:40001", f"{SHOP}:443", title="내보낸 요청", src_hot=True, w=5.4)
-    arrow(ax, (5.65, 2.4), (6.3, 2.4), color=RED, ms=12)
-    table(ax, 3.4, 0.0, [(f"{PHONE}:51000", "40001")], hot={0})
+# ── 그림 2: 나가는 패킷의 보내는 쪽을 바꾸고 표에 적는다 ──────────────
+def going_out(ax):
+    node(ax, 0.3, 4.3, "노트북", "192.168.0.23")
+    node(ax, 5.3, 4.3, "공유기", "198.51.100.7", hot=True)
+    node(ax, 10.3, 4.3, "서버", "203.0.113.10")
+    arrow(ax, (3.05, 4.85), (5.15, 4.85), ms=12, lw=1.6)
+    arrow(ax, (8.05, 4.85), (10.15, 4.85), ms=12, lw=1.6)
+    for x, title, src, hot in [(0.3, "들어온 패킷", "192.168.0.23:51000", False),
+                               (7.4, "내보낸 패킷", "198.51.100.7:40001", True)]:
+        box(ax, x, 1.75, 5.5, 2.0, fc=NOTE, ec=INK, lw=1.2, round_=False)
+        label(ax, x + 0.25, 3.4, title, fs=10, ha="left", color=INK, bold=True)
+        pair(ax, x + 0.25, 2.8, "보냄", src, hot=hot)
+        pair(ax, x + 0.25, 2.2, "받음", "203.0.113.10:443")
+    arrow(ax, (5.9, 2.75), (7.3, 2.75), ms=13, lw=1.8, color=RED)
+    table(ax, 4.0, 0.0, [("40001", "192.168.0.23:51000")], hot=(0,))
 
 
-# ── 3절: 답장은 표를 보고 돌려보내요 ─────────────────────────────
+# ── 그림 3: 답은 표에서 찾아 돌려주고 표에 없는 연결은 버린다 ──────────
 def reply(ax):
-    node(ax, 0.2, 3.7, "민지 휴대폰", PHONE, w=2.6, hot=True)
-    node(ax, 4.8, 3.7, "카페 공유기", ROUTER, w=2.6)
-    node(ax, 9.4, 3.7, "빵집 서버", SHOP, w=2.4)
-    arrow(ax, (4.7, 4.2), (2.9, 4.2), color=RED, ms=12, lw=1.8)
-    arrow(ax, (9.3, 4.2), (7.5, 4.2), color=GREY, ms=12, lw=1.5)
-    tag(ax, 6.4, 2.0, f"{SHOP}:443", f"{ROUTER}:40001", title="들어온 답장", w=5.4)
-    tag(ax, 0.2, 2.0, f"{SHOP}:443", f"{PHONE}:51000", title="넘겨준 답장", dst_hot=True, w=5.4)
-    arrow(ax, (6.3, 2.4), (5.65, 2.4), color=RED, ms=12)
-    table(ax, 3.4, 0.0, [(f"{PHONE}:51000", "40001")], hot={0})
+    node(ax, 0.2, 3.6, "노트북", "192.168.0.23")
+    node(ax, 0.2, 1.9, "노트북", "192.168.0.24")
+    node(ax, 5.3, 2.75, "공유기", "198.51.100.7")
+    node(ax, 10.6, 3.6, "서버", "203.0.113.10")
+    node(ax, 10.6, 1.9, "낯선 컴퓨터", hot=True)
+    # 서버의 답: 40001
+    arrow(ax, (10.45, 4.15), (8.05, 3.5), ms=12, lw=1.6)
+    label(ax, 9.25, 4.15, "40001", fs=10.5, family=MONO, bold=True)
+    arrow(ax, (5.15, 3.5), (2.95, 4.15), ms=12, lw=1.6)
+    label(ax, 4.05, 4.15, "51000", fs=10.5, family=MONO, bold=True)
+    # 낯선 컴퓨터: 40003 은 표에 없다
+    ax.add_patch(FancyArrowPatch((10.45, 2.45), (8.35, 3.0), arrowstyle="-", color=RED, lw=1.8))
+    cross(ax, 8.3, 3.0)
+    label(ax, 9.4, 2.35, "40003", fs=10.5, family=MONO, color=RED, bold=True)
+    label(ax, 9.4, 1.95, "표에 없음", fs=10, color=RED, bold=True)
+    table(ax, 3.9, 0.0, [("40001", "192.168.0.23:51000"), ("40002", "192.168.0.24:51000")], hot=(0,))
+    ax.plot([6.6, 6.6], [1.67, 2.7], color=INK, lw=1.2)
 
 
-# ── 3절: 두 휴대폰이 같은 포트를 써도 바깥 포트로 갈라요 ───────────────
-def two(ax):
-    node(ax, 0.2, 2.9, "민지 휴대폰", PHONE, w=2.6)
-    node(ax, 0.2, 1.3, "친구 휴대폰", FRIEND, w=2.6)
-    node(ax, 4.0, 2.1, "카페 공유기", ROUTER, w=2.6)
-    arrow(ax, (2.9, 3.4), (3.9, 2.85), color=GREY, ms=11, lw=1.5)
-    arrow(ax, (2.9, 1.8), (3.9, 2.4), color=GREY, ms=11, lw=1.5)
-    label(ax, 3.3, 3.55, "51000", fs=9.5, color=INK, family=MONO)
-    label(ax, 3.3, 1.65, "51000", fs=9.5, color=INK, family=MONO)
-    table(ax, 7.0, 2.6, [(f"{PHONE}:51000", "40001"), (f"{FRIEND}:51000", "40002")], hot={1}, w=4.8)
-
-
-# ── 4절: 표에 없는 연결은 버려요 ────────────────────────────────
-def stranger(ax):
-    node(ax, 0.2, 3.7, "민지 휴대폰", PHONE, w=2.6, dim=True)
-    node(ax, 4.8, 3.7, "카페 공유기", ROUTER, w=2.6)
-    node(ax, 9.4, 3.7, "낯선 컴퓨터", "192.0.2.23", w=2.4, hot=True)
-    arrow(ax, (9.3, 4.2), (7.5, 4.2), color=RED, ms=12, lw=1.8)
-    label(ax, 8.4, 4.5, "40003", fs=10, color=RED, family=MONO, bold=True)
-    label(ax, 3.85, 4.2, "✗", fs=18, color=RED, bold=True)
-    ax.plot([2.9, 4.7], [4.2, 4.2], color=GREY, lw=1.2, ls="--")
-    table(ax, 3.4, 1.4, [(f"{PHONE}:51000", "40001"), (f"{FRIEND}:51000", "40002")])
-    label(ax, 10.3, 1.2, "40003 없음 → 버림", fs=10.5, color=RED, bold=True)
-
-
-# ── 5절: 빵집 네트워크 ───────────────────────────────────────
-def bakery(ax):
-    box(ax, 3.6, 0.5, 8.2, 5.6, fc="white", ec=GREY, lw=1.3, round_=False)
-    label(ax, 7.7, 5.75, "빵집 네트워크  10.0.0.x", fs=10.5, bold=True, color=INK)
-    node(ax, 0.1, 4.2, "손님", w=2.0, h=0.8)
-    node(ax, 0.1, 0.9, "낯선 컴퓨터", w=2.0, h=0.8, dim=True)
-    node(ax, 4.0, 4.2, "입구", SHOP, w=2.4)
-    node(ax, 7.3, 4.2, "주문 처리", "10.0.0.11", w=2.4)
-    node(ax, 7.3, 2.6, "주문 장부", "10.0.0.21", w=2.4)
-    node(ax, 4.0, 1.0, "NAT 게이트웨이", "203.0.113.20", w=2.6, hot=True)
-    arrow(ax, (2.2, 4.6), (3.9, 4.6), color=GREY, ms=11, lw=1.5)
-    arrow(ax, (6.5, 4.7), (7.2, 4.7), color=GREY, ms=11, lw=1.5)
-    ax.plot([8.5, 8.5], [4.2, 3.6], color=GREY, lw=1.5)
-    arrow(ax, (7.6, 4.15), (6.2, 2.1), color=RED, ms=12, lw=1.8)
-    node(ax, 9.6, 0.75, "결제 서버", "192.0.2.50", w=2.4, h=0.95)
-    arrow(ax, (6.7, 1.45), (9.5, 1.25), color=RED, ms=12, lw=1.8)
-    label(ax, 2.9, 1.75, "✗", fs=16, color=RED, bold=True)
-    ax.plot([2.2, 3.6], [1.3, 1.3], color=GREY, lw=1.2, ls="--")
-
-
-# ── 6절: 조용하면 표에서 지워져요 ──────────────────────────────
-def idle(ax):
-    xs = [0.2, 4.2, 8.2]
-    heads = ["주문 화면 열기", "한참 조용", "늦게 온 답장"]
-    for k, x in enumerate(xs):
-        label(ax, x + 1.75, 3.6, heads[k], fs=10.5, bold=True, color=RED if k == 2 else "#222")
-        cell(ax, x, 2.6, 3.5, 0.45, "안쪽 51000 ↔ 바깥 40001" if k < 2 else "(빈 표)", fs=9.5,
-             dim=k == 1, hot=k == 2)
-        if k < 2:
-            arrow(ax, (x + 3.6, 2.82), (xs[k + 1] - 0.1, 2.82), color=GREY, ms=11, lw=1.4)
-    label(ax, 1.95, 2.1, "표에 적음", fs=10, color=INK)
-    label(ax, 5.95, 2.1, "표에서 지움", fs=10, color=INK)
-    label(ax, 9.95, 2.1, "40001 → ✗", fs=10.5, color=RED, bold=True)
+# ── 그림 4: 클라우드 안 서버들은 NAT 게이트웨이로만 밖에 나간다 ─────────
+def servers(ax):
+    box(ax, 2.7, 0.2, 8.4, 4.0, fc="white", ec=GREY, lw=1.3)
+    label(ax, 2.95, 3.9, "클라우드", fs=10.5, ha="left", color=INK, bold=True)
+    label(ax, 4.25, 3.9, "10.0.0.x", fs=10.5, ha="left", color=INK, family=MONO)
+    node(ax, 0.1, 2.3, "사용자", w=2.2)
+    node(ax, 3.0, 2.3, "입구", w=2.2)
+    node(ax, 5.8, 2.3, "웹 서버", "10.0.0.11", w=2.2)
+    node(ax, 8.6, 2.3, "NAT 게이트웨이", "203.0.113.20", w=2.3, hot=True)
+    node(ax, 5.8, 0.5, "데이터베이스", "10.0.0.21", w=2.2)
+    node(ax, 11.6, 2.3, "결제 API", "203.0.113.50", w=2.2)
+    arrow(ax, (2.4, 2.85), (2.9, 2.85), ms=11, lw=1.5, color=INK)
+    arrow(ax, (5.3, 2.85), (5.7, 2.85), ms=11, lw=1.5, color=INK)
+    arrow(ax, (8.1, 2.85), (8.5, 2.85), ms=12, lw=2.0, color=RED)
+    arrow(ax, (11.0, 2.85), (11.5, 2.85), ms=12, lw=2.0, color=RED)
+    ax.plot([6.9, 6.9], [1.65, 2.25], color=INK, lw=1.2)
+    node(ax, 0.1, 0.5, "낯선 컴퓨터", w=2.2, dim=True)
+    ax.plot([2.4, 2.55], [1.05, 1.05], color=GREY, lw=1.8, ls="--")
+    cross(ax, 2.7, 1.05)
 
 
 if __name__ == "__main__":
-    make(same, "sn02-same.svg", 0.4, 5.0)
-    make(out, "sn02-out.svg", -0.6, 4.9)
-    make(reply, "sn02-reply.svg", -0.6, 4.9)
-    make(two, "sn02-two.svg", 1.0, 4.1)
-    make(stranger, "sn02-stranger.svg", 0.4, 4.9)
-    make(bakery, "sn02-bakery.svg", 0.3, 6.3)
-    make(idle, "sn02-idle.svg", 1.8, 4.0)
+    make(same, "sn02-same.svg", 13.4, 4.0)
+    make(going_out, "sn02-out.svg", 13.1, 5.6, y0=-0.2)
+    make(reply, "sn02-reply.svg", 13.4, 4.9, y0=-0.2)
+    make(servers, "sn02-servers.svg", 14.0, 4.4)
