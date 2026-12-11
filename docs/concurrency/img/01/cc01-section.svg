@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-11T19:15:13.868308</dc:date>
+    <dc:date>2026-12-11T19:17:08.538340</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -36,7 +36,7 @@ L 419.76 18
 L 18 18 
 L 18 180.9936 
 z
-" clip-path="url(#p2f7c9e7768)" style="fill: none"/>
+" clip-path="url(#pfa750ce555)" style="fill: none"/>
    </g>
    <g id="patch_3">
     <path d="M 28.044 174.3408 
@@ -44,7 +44,7 @@ L 249.012 174.3408
 L 249.012 27.9792 
 L 28.044 27.9792 
 z
-" clip-path="url(#p2f7c9e7768)" style="fill: #f4f6f8; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pfa750ce555)" style="fill: #f4f6f8; stroke: #555555; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 64.872 166.0248 
@@ -58,22 +58,22 @@ L 63.198 164.3616
 Q 63.198 166.0248 64.872 166.0248 
 L 64.872 166.0248 
 z
-" clip-path="url(#p2f7c9e7768)" style="fill: none; stroke: #e4572e; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#pfa750ce555)" style="fill: none; stroke: #e4572e; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <text style="fill: #222222; font: 12.5px 'Menlo'; text-anchor: start" x="41.436" y="49.741197" transform="rotate(-0 41.436 49.741197)">def work():</text>
+    <text style="fill: #222222; font: 12.5px 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="41.436" y="49.741197" transform="rotate(-0 41.436 49.741197)">def work():</text>
    </g>
    <g id="text_2">
-    <text style="fill: #222222; font: 12.5px 'Menlo'; text-anchor: start" x="41.436" y="76.309428" transform="rotate(-0 41.436 76.309428)">    global count</text>
+    <text style="fill: #222222; font: 12.5px 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="71.568" y="76.309428" transform="rotate(-0 71.568 76.309428)">global count</text>
    </g>
    <g id="text_3">
-    <text style="fill: #222222; font: 12.5px 'Menlo'; text-anchor: start" x="41.436" y="102.963597" transform="rotate(-0 41.436 102.963597)">    value = count</text>
+    <text style="fill: #222222; font: 12.5px 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="71.568" y="102.963597" transform="rotate(-0 71.568 102.963597)">value = count</text>
    </g>
    <g id="text_4">
-    <text style="fill: #222222; font: 12.5px 'Menlo'; text-anchor: start" x="41.436" y="129.856047" transform="rotate(-0 41.436 129.856047)">    time.sleep(0.001)</text>
+    <text style="fill: #222222; font: 12.5px 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="71.568" y="129.856047" transform="rotate(-0 71.568 129.856047)">time.sleep(0.001)</text>
    </g>
    <g id="text_5">
-    <text style="fill: #222222; font: 12.5px 'Menlo'; text-anchor: start" x="41.436" y="156.185997" transform="rotate(-0 41.436 156.185997)">    count = value + 1</text>
+    <text style="fill: #222222; font: 12.5px 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="71.568" y="156.185997" transform="rotate(-0 71.568 156.185997)">count = value + 1</text>
    </g>
    <g id="text_6">
     <text style="fill: #e4572e; font: 700 12px 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="262.404" y="130.08675" transform="rotate(-0 262.404 130.08675)">임계 구역</text>
@@ -87,7 +87,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p2f7c9e7768">
+  <clipPath id="pfa750ce555">
    <rect x="18" y="18" width="401.76" height="162.9936"/>
   </clipPath>
  </defs>

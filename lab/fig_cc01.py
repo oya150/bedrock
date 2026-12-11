@@ -12,7 +12,7 @@ from figkit import GREY, INK, LIGHT, NOTE, PAPER, PINK, RED, arrow, box, canvas,
 from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 OUT = outdir("01", "concurrency")
-MONO = "Menlo"
+MONO = ["Menlo", "Consolas", "DejaVu Sans Mono", "monospace"]
 
 
 def make(draw, name, y0, y1, w=7.2):
@@ -48,7 +48,8 @@ def section(ax):
     ax.add_patch(Rectangle((0.3, 0.2), 6.6, 4.4, fc=PAPER, ec=INK, lw=1.2))
     for k, s in enumerate(lines):
         y = 4.05 - k * 0.8
-        ax.text(0.7, y, s, fontsize=12.5, family=MONO, ha="left", va="center", color="#222")
+        indent = (len(s) - len(s.lstrip())) // 4  # SVG는 앞 빈칸을 지우므로 들여쓰기는 위치로
+        ax.text(0.7 + indent * 0.9, y, s.lstrip(), fontsize=12.5, family=MONO, ha="left", va="center", color="#222")
     ax.add_patch(FancyBboxPatch((1.4, 0.5), 4.5, 2.3, boxstyle="round,pad=0.05", fc="none", ec=RED, lw=2.4))
     label(ax, 7.3, 1.65, "임계 구역", fs=12, color=RED, bold=True, ha="left")
     label(ax, 7.3, 2.45, "읽기", fs=10.5, color=INK, ha="left")
