@@ -98,9 +98,9 @@ nav:
         - 7. RAG, 챗봇이 찾아 읽고 답하는 방법: ai/07-rag.md
       - 2단계 · 네트워크:
         - network/index.md
-        - 1. 포트, 한 컴퓨터 안에서 프로그램을 찾아가는 번호: network/01-ports.md
-        - 2. TCP, 조각을 빠짐없이 차례대로 받는 약속: network/02-tcp.md
-        - 3. UDP, 기다리지 않고 바로 보내기: network/03-udp.md
+        - 1. 포트, 컴퓨터 안에서 받을 프로그램을 가리키는 번호: network/01-ports.md
+        - 2. TCP, 패킷을 빠짐없이 차례대로 전하는 약속: network/02-tcp.md
+        - 3. UDP, 연결 없이 바로 보내기: network/03-udp.md
         - 4. HTTP, 요청과 응답: network/04-http.md
       - 2단계 · 운영체제:
         - os/index.md
