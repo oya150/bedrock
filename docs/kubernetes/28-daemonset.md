@@ -1,130 +1,150 @@
 # DaemonSet: 노드마다 하나씩 띄우는 파드
 
-빵집 주문 앱의 로그를 한곳에 모아 보려고 로그 줍는 파드를 셋 띄웠어요. 노드도 셋이니 하나씩 맡으면 되겠다 싶었죠. 그런데 노드 C에서 난 오류만 아무리 찾아도 보이지 않아요. 이 글을 읽고 나면 "노드마다 하나"를 쿠버네티스에 어떻게 적는지 알게 돼요. 로그 모으기처럼 노드에 붙은 일을 맡길 때 이 방법을 써요.
+컨테이너가 남긴 로그(프로그램이 일하며 남기는 기록)는 그 파드가 도는 노드의 디스크에 파일로 쌓여요. 노드는 파드가 도는 컴퓨터 한 대예요. 로그를 한곳에 모으려면 노드마다 그 파일을 읽어 보내는 파드가 하나씩 있어야 해요. 그런데 노드는 늘기도 하고 줄기도 해요.
+
+이 편의 질문은 하나예요. **어떤 파드를 노드마다 꼭 하나씩 띄우려면 무엇을 적어야 할까요?** 답을 미리 말하면 개수 대신 "노드마다 하나"를 적어요. 몇몇 노드에만 띄우려면 노드에 이름표를 붙이고 그 이름표로 골라요.
 
 !!! abstract "이 글에서 알게 되는 것"
-    1. Deployment는 개수만 지켜서 파드가 한 노드에 몰리고 빈 노드가 생길 수 있어요.
-    2. DaemonSet은 개수 대신 "노드마다 하나"를 적어요. 노드가 들어오면 그 노드에 파드를 띄워요. 노드가 빠지면 그 파드를 치워요.
-    3. 노드에 라벨을 붙이면 고른 노드에만 띄울 수 있어요. 노드의 폴더를 들여다보는 파드는 필요한 폴더만 읽기 전용으로 받아요.
+    1. 파드 개수만 적으면 한 노드에 둘이 뜨고 빈 노드가 생길 수 있어요.
+    2. 개수 대신 "노드마다 하나"를 적는 매니페스트(DaemonSet)는 노드가 들어오면 그 노드에 파드를 띄우고 노드가 빠지면 치워요.
+    3. 노드에 이름표(라벨)를 붙이고 파드 쪽에 그 이름표를 적으면 고른 노드에만 띄워요. 노드의 폴더를 읽는 파드는 필요한 폴더만 읽기 전용으로 받아요.
 
-## 1. 개수로 띄우면 로그 수집 파드가 없는 노드가 생겨요
+## 1. 개수만 적으면 빈 노드가 생겨요
 
-주문 처리 파드는 일하면서 "주문 4 받음", "결제 실패" 같은 기록을 남겨요. 이 기록을 로그라고 해요. 컨테이너가 남긴 로그는 보통 그 파드가 도는 노드의 디스크에 파일로 쌓여요.[^logs] 노드는 파드가 도는 컴퓨터 한 대예요. 그래서 노드 A의 로그는 노드 A에, 노드 C의 로그는 노드 C에 있어요.
+예시는 노드 A, B, C 세 대와 로그 수집 파드 `log-agent`예요. 처음에는 늘 쓰던 Deployment로 띄웠어요. Deployment는 파드를 몇 개, 어떤 모습으로 띄울지 적는 매니페스트예요([7편](07-reconcile-loop.md)). 노드가 셋이니 `replicas: 3`을 적었어요. 그런데 파드 목록을 보니 이래요.
 
-로그를 한곳에 모으려면 노드마다 누군가 로그 파일을 읽어서 보내 줘야 해요. 로그를 읽어 보내는 이 파드를 "로그 수집 파드"라고 부를게요. 노드가 셋이니 Deployment에 `replicas: 3`을 적어 로그 수집 파드 셋을 띄웠어요. Deployment는 파드를 몇 개, 어떤 모습으로 띄울지 적는 매니페스트예요([7편](07-reconcile-loop.md)).
+```text
+$ kubectl get pods -o wide
+NAME                        READY   STATUS    IP          NODE
+log-agent-6f9c8d7b5-2xkqp   1/1     Running   10.1.0.12   node-a
+log-agent-6f9c8d7b5-h7rtz   1/1     Running   10.1.0.13   node-a
+log-agent-6f9c8d7b5-p4mwn   1/1     Running   10.1.1.20   node-b
+```
 
-아래 그림에서 노드마다 로그 수집 파드가 몇 개인지 세어 보세요.
-
-![노드 A, B, C. 노드 A에 로그 수집 파드 둘, 노드 B에 로그 수집 파드 하나, 노드 C에는 파드가 없고 빨간 글씨 파드 없음. 노드마다 아래에 로그 칸이 있고 노드 C의 로그 칸이 빨갛다.](img/28/k8s28-deploy.svg)
-**그림 1.** 로그 수집 파드 셋이 노드 A에 둘, B에 하나 떴고 노드 C의 로그는 아무도 읽지 않아요.
-{ .fig-cap }
-
-Deployment가 지키는 것은 "로그 수집 파드 3개"뿐이에요. 어느 노드에 띄울지는 스케줄러가 골라요. 스케줄러는 새 파드를 놓을 노드를 고르는 쿠버네티스의 부품이에요([22편](22-scheduler.md)). 흩어 두기 조건을 따로 적지 않으면 스케줄러는 파드를 되도록 흩어 놓으려 할 뿐 노드마다 하나씩이라고 약속하지는 않아요. 노드 A에 자리가 넉넉하면 둘이 몰리고 노드 C가 빌 수 있어요. 노드 C의 오류가 보이지 않은 까닭이 이거예요.
+노드 A에 둘, 노드 B에 하나가 떴고 노드 C에는 없어요. 노드 C의 로그는 아무도 읽지 않아요. Deployment가 지키는 건 "`log-agent` 3개"뿐이에요. 어느 노드에 놓을지는 스케줄러(새 파드를 놓을 노드를 고르는 부품, [22편](22-scheduler.md))가 정해요. 스케줄러는 같은 파드를 되도록 흩어 놓으려 하지만 노드마다 하나씩 놓겠다고 약속하지는 않아요. 그때 노드 C에 자리가 모자라면 노드 A에 둘이 놓여요.
 
 ## 2. DaemonSet은 개수 대신 노드마다 하나를 적어요
 
-앞 절에서 막힌 곳은 개수였어요. 개수가 맞아도 노드마다 하나씩이라는 보장은 없었어요.
+개수로는 막을 수 없으니 원하는 상태를 바꿔 적어요. 파드 틀만 적고 개수는 적지 않으면 노드마다 그 파드를 하나씩 띄우는 매니페스트가 **DaemonSet**이에요. 데몬(daemon)은 눈에 띄지 않게 늘 돌며 바탕 일을 하는 프로그램을 부르는 이름이에요.
 
-쿠버네티스에는 개수를 적지 않는 매니페스트가 있어요. 파드 틀만 적어 두면 노드마다 그 파드를 하나씩 띄워요. 이 매니페스트를 **DaemonSet**이라고 해요.[^ds] 데몬(daemon)은 컴퓨터에서 눈에 띄지 않게 늘 돌며 바탕 일을 하는 프로그램을 부르는 이름이에요.
+```yaml
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: log-agent
+spec:
+  selector:
+    matchLabels:
+      app: log-agent
+  template:
+    metadata:
+      labels:
+        app: log-agent
+    spec:
+      containers:
+      - name: log-agent
+        image: log-agent:1.0
+```
 
-아래 그림에서 DaemonSet에서 나가는 빨간 화살표 셋을 보세요.
+`replicas` 줄이 없고 나머지는 Deployment와 같아요. 아래 그림에서 왼쪽과 오른쪽의 노드 C를 비교해 보세요.
 
-![위에 빨간 DaemonSet 노드마다 1 상자. 빨간 화살표 셋이 노드 A, B, C의 빨간 로그 수집 파드로 하나씩 간다. 노드마다 아래에 로그 칸.](img/28/k8s28-daemon.svg)
-**그림 2.** DaemonSet이 노드 A, B, C에 로그 수집 파드를 하나씩 띄웠어요.
+![두 칸. 왼쪽 Deployment replicas: 3 칸에 노드 A, B, C. 노드 A에 log-agent 둘, 노드 B에 하나, 빨간 노드 C에는 빨간 글씨 없음. 오른쪽 DaemonSet 칸에 노드 A, B, C마다 log-agent 하나씩.](img/28/k8s28-spread.svg)
+**그림 1.** 개수만 적으면 노드 C가 비고 DaemonSet은 세 노드에 하나씩 띄워요.
 { .fig-cap }
 
-DaemonSet의 컨트롤러가 원하는 상태는 "노드마다 로그 수집 파드 하나"예요. 컨트롤러는 원하는 상태와 지금 상태를 계속 비교해서 맞추는 일꾼이에요. Deployment의 컨트롤러는 파드 수를 셌어요. DaemonSet의 컨트롤러는 노드 목록을 한 줄씩 보며 그 노드에 로그 수집 파드가 있는지 봐요. 없는 노드에는 띄우고 둘이 된 노드에서는 하나를 치워요.
+이 일은 DaemonSet 컨트롤러가 해요. 컨트롤러는 원하는 상태와 지금 상태를 계속 비교해서 맞추는 프로그램이에요([7편](07-reconcile-loop.md)). Deployment 컨트롤러는 파드 수를 셌어요. DaemonSet 컨트롤러는 노드 목록을 한 줄씩 보며 그 노드에 `log-agent`가 있는지 봐요. 없는 노드에는 띄우고 둘이 된 노드에서는 하나를 치워요.
 
-## 3. 노드가 들어오고 빠지면 파드도 따라가요
+```text
+$ kubectl get daemonset log-agent
+NAME        DESIRED   CURRENT   READY   NODE SELECTOR   AGE
+log-agent   3         3         3       <none>          1m
+```
 
-DaemonSet에는 개수를 적지 않았어요. 그러면 노드 수가 바뀔 때 어떻게 될까요? 그림 세 장으로 따라가 볼게요. 첫 장에서는 노드 D가 새로 들어왔어요.
+`DESIRED`는 띄워야 할 파드 수이고 여기서는 노드 수와 같아요. 노드 수가 바뀌어도 매니페스트는 그대로예요.
 
-![노드 A, B, C에 로그 수집 파드와 로그 칸이 있다. 오른쪽 빨간 노드 D에는 빨간 글씨 새 노드와 로그 칸만 있다.](img/28/k8s28-grow-1.svg)
-**그림 3.** 새로 들어온 노드 D에는 아직 로그 수집 파드가 없어요.
+```text
+노드 A·B·C       → log-agent 3개
+노드 D가 들어옴   → 컨트롤러가 노드 D에 하나 띄움 → 4개
+노드 C를 뺌       → 노드 C의 log-agent도 치움   → 3개
+```
+
+노드가 빠질 때 그 노드의 파드를 다른 노드로 옮기지 않아요. 노드 C의 로그를 읽던 파드라서 노드 C가 없으면 할 일도 없어요.[^ds]
+
+어느 노드에서 해도 되는 일은 DaemonSet으로 띄우지 않아요. 웹 서버처럼 바쁠 때 개수를 늘리면 되는 파드를 DaemonSet으로 띄우면 노드가 늘 때마다 쓰지 않을 파드도 따라 늘어요. DaemonSet 파드가 CPU와 메모리를 예약하면(requests, [10편](10-requests-limits.md)) 그 예약이 노드마다 빠지니 되도록 가볍게 만들어요.
+
+## 3. 노드의 폴더는 hostPath로 읽기 전용으로 받아요
+
+`log-agent`가 노드마다 있어야 하는 까닭은 읽을 파일이 그 노드의 디스크에 있어서예요. 그런데 컨테이너는 노드의 파일을 보지 못해요. 프로세스가 볼 수 있는 범위를 나누는 칸막이인 리눅스 네임스페이스 안에서 돌기 때문이에요([1편](01-container.md)). 그래서 노드의 폴더 하나를 컨테이너 안에 이어 붙여 달라고 적어요. 노드의 폴더를 그대로 여는 볼륨을 **hostPath**라고 해요.[^hostpath]
+
+```yaml
+    spec:
+      containers:
+      - name: log-agent
+        image: log-agent:1.0
+        volumeMounts:
+        - name: pod-logs
+          mountPath: /var/log/pods
+          readOnly: true          # 읽기만
+      volumes:
+      - name: pod-logs
+        hostPath:
+          path: /var/log/pods     # 노드의 폴더
+```
+
+`volumes`에서 노드의 `/var/log/pods` 폴더를 열고 `volumeMounts`에서 컨테이너 안 같은 자리에 붙여요. 쿠버네티스는 컨테이너 로그를 보통 노드의 이 폴더 아래에 둬요.[^logs] 아래 그림에서 빨간 화살표를 보세요. 이 편의 화살표는 로그가 가는 길이에요.
+
+![노드 A 상자 안에 web 파드와 빨간 log-agent 파드, 아래에 노드 디스크 /var/log/pods. web에서 폴더로 화살표와 씀, 폴더에서 log-agent로 빨간 화살표와 빨간 글씨 읽기만. log-agent에서 노드 밖 로그 저장소로 화살표.](img/28/k8s28-hostpath.svg)
+**그림 2.** `web`이 노드 디스크에 쓴 로그를 `log-agent`가 읽기만 해서 노드 밖 로그 저장소로 보내요.
 { .fig-cap }
 
-컨트롤러가 노드 목록을 보다가 로그 수집 파드가 없는 노드 D를 찾아요. 그리고 노드 D에 로그 수집 파드를 띄워요.
+hostPath는 노드의 파일을 컨테이너에 열어 주는 것이라 위험해요. 쓰기까지 열면 컨테이너가 노드의 파일을 고칠 수 있어요. 공식 문서도 되도록 피하고 꼭 써야 하면 필요한 폴더만 읽기 전용으로 붙이라고 해요.[^hostpath] `readOnly: true`가 그 줄이에요. 꼭 필요한 만큼만 권한을 주는 최소 권한과 같은 생각이에요([18편](18-least-privilege.md)).
 
-![같은 무대. 노드 D에 빨간 로그 수집 파드가 떴다.](img/28/k8s28-grow-2.svg)
-**그림 4.** 아무도 매니페스트를 고치지 않았는데 노드 D에 로그 수집 파드가 떴어요.
+## 4. 라벨로 고른 노드에만 띄울 수 있어요
+
+모든 노드에 있을 필요가 없는 파드도 있어요. 노드 A와 C에만 빠른 디스크(SSD)를 달았고 그 디스크 상태를 살피는 파드 `disk-check`를 띄운다고 해 볼게요. 먼저 두 노드에 라벨(이름표)을 붙여요.
+
+```text
+$ kubectl label node node-a disk=ssd
+node/node-a labeled
+$ kubectl label node node-c disk=ssd
+node/node-c labeled
+```
+
+DaemonSet의 파드 틀에는 `nodeSelector`를 적어요. 파드가 갈 노드를 라벨로 고르는 자리예요([22편](22-scheduler.md)).
+
+```yaml
+  template:
+    spec:
+      nodeSelector:
+        disk: ssd
+```
+
+아래 그림에서 빨간 라벨과 파드를 짝지어 보세요.
+
+![위에 nodeSelector: disk: ssd 상자. 노드 A와 노드 C 안에 빨간 disk: ssd 라벨과 빨간 disk-check 파드. 가운데 노드 B에는 라벨이 없고 회색 글씨 안 뜸.](img/28/k8s28-select.svg)
+**그림 3.** `disk: ssd` 라벨이 붙은 노드 A와 C에만 `disk-check`가 떴어요.
 { .fig-cap }
 
-이번에는 노드 C를 클러스터에서 뺐어요.
+이제 컨트롤러는 라벨이 맞는 노드만 봐요. 나중에 노드 B에 SSD를 달고 같은 라벨을 붙이면 노드 B에도 `disk-check`가 떠요. 라벨을 떼면 그 노드의 `disk-check`를 치워요.[^select]
 
-![같은 무대. 노드 C가 흐리고 큰 빨간 ✗, 오른쪽 위에 빨간 빠짐. 그 안의 로그 수집 파드와 로그 칸도 흐리다. 노드 A, B, D의 로그 수집 파드는 그대로다.](img/28/k8s28-grow-3.svg)
-**그림 5.** 노드 C가 빠지자 쿠버네티스가 그 노드의 로그 수집 파드도 함께 치웠어요.
-{ .fig-cap }
+??? info "심화: 이미지를 바꾸면 어떤 순서로 바꿔 끼우나요?"
+    DaemonSet 파드의 이미지를 바꾸는 동안 로그가 끊기는지 궁금할 때 보는 칸이에요. 이미지를 `log-agent:1.1`로 바꾸면 Deployment처럼 파드를 하나씩 바꿔 끼워요([8편](08-rolling-update.md)). 다만 따로 정하지 않으면 한 노드에서 옛 파드를 먼저 내리고 새 파드를 띄워요. 한 번에 한 노드씩이에요.[^update] 그동안 그 노드의 로그 읽기가 잠깐 멈춰요.
 
-노드가 빠지면 쿠버네티스가 그 노드에 있던 DaemonSet 파드를 치워요.[^ds] 다른 노드로 옮겨 띄우지는 않아요. 노드 C의 로그를 읽던 파드니 노드 C가 없으면 할 일도 없어요. 그래서 로그 수집 파드 수는 늘 노드 수와 같아요. 노드가 열 대가 되면 열 개, 다섯 대로 줄면 다섯 개예요.
-
-[15편](15-image-pull.md)에서 노드마다 이미지를 미리 받아 두던 파드도 이렇게 띄웠어요. 새 노드가 들어오면 미리 받기 파드도 저절로 따라 떴죠.
-
-## 4. 노드에 붙은 일을 하려고 노드의 폴더를 빌려 써요
-
-로그 수집 파드가 노드마다 하나씩 있어야 하는 까닭은 일이 노드에 붙어 있어서예요. 로그 파일은 노드의 디스크에 있어요. 로그 수집 파드는 그 디스크를 읽어야 해요.
-
-그런데 컨테이너는 칸막이 안에 있어서 노드의 파일을 볼 수 없어요([1편](01-container.md)). 그래서 로그 수집 파드는 노드의 폴더 하나를 자기 컨테이너 안에 이어 붙여 달라고 적어요. 이렇게 노드의 폴더를 그대로 여는 볼륨을 **hostPath**라고 해요.[^hostpath] [11편](11-persistent-volume.md)의 PV는 파드를 따라 노드를 옮겨 다니는 디스크였어요. hostPath는 그 노드 자기 폴더라서 파드가 뜬 노드의 것만 보여요.
-
-아래 그림에서 로그 수집 파드와 노드 디스크 사이의 화살표를 보세요.
-
-![노드 A 안에 주문 처리 파드와 빨간 로그 수집 파드. 아래 노드 디스크 /var/log/pods 원통. 주문 처리 파드에서 원통으로 쓰기 화살표, 원통에서 로그 수집 파드로 빨간 읽기만 화살표. 로그 수집 파드에서 노드 밖 로그 모음 상자로 화살표.](img/28/k8s28-hostpath.svg)
-**그림 6.** 로그 수집 파드는 노드 A의 로그 폴더를 읽기만 하고 읽은 로그를 노드 바깥의 로그 모음으로 보내요.
-{ .fig-cap }
-
-hostPath는 조심해서 써야 해요. 노드의 폴더를 열어 주는 것이라 컨테이너가 노드의 파일을 고칠 수도 있어요. 공식 문서도 hostPath를 되도록 피하라고 해요.[^hostpath] 꼭 써야 하면 필요한 폴더 하나만 열고 읽기 전용으로 붙여요. 로그 수집 파드는 로그를 읽기만 하면 되니 읽기 전용으로 충분해요. [18편](18-least-privilege.md)에서 본 최소 권한과 같은 생각이에요.
-
-노드에 붙은 일은 로그 말고도 많아요. [9편](09-service.md) 심화에서 본 kube-proxy는 노드마다 Service 규칙을 깔아요. 그래서 보통 DaemonSet으로 띄워요. [12편](12-longhorn.md)의 Longhorn도 노드마다 자기 관리 파드를 DaemonSet으로 띄워서 그 노드의 디스크와 레플리카를 돌봐요.[^longhorn] 노드의 CPU와 메모리를 지켜보는 파드도 노드마다 하나씩 있어야 해요.
-
-## 5. 라벨을 붙이면 고른 노드에만 띄워요
-
-모든 노드에 띄울 필요가 없을 때도 있어요. 빵집 클러스터에서 노드 A와 C에만 디스크를 따로 꽂았다고 해 볼게요. 디스크 상태를 살피는 "디스크 검사" 파드는 디스크가 있는 노드에만 있으면 돼요.
-
-[22편](22-scheduler.md)에서 노드에 라벨을 붙이고 파드에 `nodeSelector`를 적어 노드를 골랐어요. DaemonSet도 같은 칸을 써요. 노드 A와 C에 `disk=yes` 라벨을 붙이고 DaemonSet의 파드 틀에 `nodeSelector`로 "`disk=yes` 라벨이 붙은 노드에만"이라고 적어요.[^select]
-
-아래 그림에서 디스크 검사 파드가 뜬 노드와 라벨을 짝지어 보세요.
-
-![위에 nodeSelector disk=yes 상자. 노드 A와 C 오른쪽 위에 빨간 disk=yes 라벨, 빨간 화살표가 두 노드의 빨간 디스크 검사 파드로 간다. 가운데 노드 B에는 라벨이 없고 안 뜸.](img/28/k8s28-select.svg)
-**그림 7.** `disk=yes` 라벨이 붙은 노드 A와 C에만 디스크 검사 파드가 떴어요.
-{ .fig-cap }
-
-컨트롤러는 이제 노드 목록 가운데 라벨이 맞는 노드만 봐요. 나중에 노드 B에 디스크를 꽂고 `disk=yes` 라벨을 붙이면 노드 B에도 디스크 검사 파드가 떠요. 라벨을 떼면 컨트롤러가 그 노드의 파드를 치워요.
-
-## 6. 노드마다 해야 하는 일이면 DaemonSet을 써요
-
-DaemonSet이 늘 맞는 건 아니에요. 아래 그림의 질문 두 개를 위에서부터 따라가 보세요.
-
-![맨 위 노드마다 해야 하는 일인가요? 아니요 → Deployment. 예(빨강) → 모든 노드에서 하나요? 아니요 → DaemonSet + nodeSelector. 예(빨강) → 빨간 DaemonSet.](img/28/k8s28-decide.svg)
-**그림 8.** 노드마다 해야 하는 일을 모든 노드에서 하면 DaemonSet을 써요.
-{ .fig-cap }
-
-먼저 "노드마다 해야 하는 일인가요?"를 물어요. 주문 처리는 어느 노드에서 해도 결과가 같아요. 바쁠 때 개수를 늘리면 되는 일이에요. 이런 파드는 Deployment로 띄워요. DaemonSet으로 띄우면 노드가 늘 때마다 주문 처리 파드도 따라 늘어나서 쓰지도 않을 자리를 차지해요.
-
-로그 줍기처럼 그 노드의 파일이나 그 노드의 상태를 다뤄야 하면 노드마다 있어야 해요. 그다음 "모든 노드에서 하나요?"를 물어요. 모든 노드라면 DaemonSet만 써요. 몇 노드만이라면 `nodeSelector`를 함께 적어요.
-
-한 가지 더 따져 볼 곳이 있어요. DaemonSet 파드는 노드마다 하나씩 자리를 잡아요. 로그 수집 파드가 CPU와 메모리를 조금 예약하면([10편](10-requests-limits.md)) 그 예약이 노드마다 빠져요. 노드가 열 대면 열 번 빠져요. 그래서 DaemonSet 파드는 되도록 가볍게 만들어요.
-
-??? info "심화: DaemonSet 파드는 어떤 순서로 바꿔 끼우나요?"
-    로그 수집 파드의 이미지를 바꾸면 DaemonSet도 [8편](08-rolling-update.md)처럼 하나씩 바꿔 끼워요. 다른 점이 하나 있어요. 따로 정하지 않으면 노드에서 옛 파드를 먼저 내리고 새 파드를 띄워요. 한 번에 바꾸는 노드는 기본으로 하나예요.[^update] 그래서 바꾸는 동안 그 노드의 로그 줍기가 잠깐 멈춰요.
-
-    Deployment처럼 새 파드를 먼저 띄우고 옛 파드를 내리게 할 수도 있어요. `maxSurge`라는 칸에 1 이상을 적으면 돼요. 다만 그러면 잠깐 한 노드에 로그 수집 파드가 둘 떠서 같은 로그를 두 번 보낼 수도 있어요. 노드의 같은 자리를 둘이 함께 쓰면 안 되는 파드라면 기본값대로 둬요.[^update]
+    `maxSurge`에 1을 적으면 새 파드를 먼저 띄우고 옛 파드를 내려요. 그러면 잠깐 한 노드에 `log-agent`가 둘 떠서 같은 로그를 두 번 보낼 수 있어요. 노드의 같은 자리를 둘이 함께 쓰면 안 되는 파드라면 기본값대로 둬요.
 
 ## 정리
 
-로그 수집 파드를 Deployment로 셋 띄우면 개수만 지켜서 노드 A에 둘이 몰리고 노드 C의 로그는 아무도 읽지 않았어요. DaemonSet은 개수를 적지 않고 "노드마다 하나"를 원하는 상태로 적어요. 컨트롤러가 노드 목록을 보며 빈 노드에 띄우고 빠진 노드의 파드를 치워서 로그 수집 파드 수는 늘 노드 수와 같아요.
+노드마다 하나씩 있어야 하는 파드를 개수로 적으면 한 노드에 둘이 뜨고 빈 노드가 생겨요. DaemonSet은 개수 대신 "노드마다 하나"를 원하는 상태로 적어요. 컨트롤러가 노드 목록을 보며 빈 노드에 띄우고 빠진 노드의 파드를 치우니 파드 수는 늘 노드 수와 같아요. 노드에 라벨을 붙이고 `nodeSelector`를 적으면 고른 노드에만 띄워요.
 
-로그 수집 파드는 hostPath로 노드의 로그 폴더를 읽기 전용으로 받아 읽어요. 노드에 `disk=yes` 같은 라벨을 붙이고 `nodeSelector`를 적으면 고른 노드에만 띄워요. kube-proxy와 Longhorn의 관리 파드처럼 노드에 붙은 일은 이렇게 DaemonSet으로 띄워요.
-
-지금까지 Deployment와 StatefulSet과 DaemonSet을 매니페스트로 적어 보냈어요. 이 매니페스트를 받아 두고 컨트롤러들이 함께 들여다보는 곳은 다음 [29편](29-api-server-etcd.md)에서 볼게요.
+로그 수집처럼 노드의 파일을 읽는 파드는 hostPath로 필요한 폴더만 읽기 전용으로 받아요. 지금까지 Deployment, StatefulSet, DaemonSet을 매니페스트로 적어 보냈어요. [29편](29-api-server-etcd.md)에서는 그 매니페스트가 어디에 모이는지 봐요. 여러 부품이 같은 클러스터 상태를 함께 고치는데 어떻게 하나로 맞을까요?
 
 ### 새로 나온 말
 
-- **DaemonSet**: 개수 대신 "노드마다 하나"를 적는 매니페스트. 노드 A, B, C에 로그 수집 파드를 하나씩 띄웠어요.
-- **로그**: 프로그램이 일하며 남기는 기록. 보통 그 파드가 도는 노드의 디스크에 쌓여요.
-- **hostPath**: 노드의 폴더를 컨테이너 안에 그대로 이어 붙이는 볼륨. 로그 수집 파드는 노드의 로그 폴더를 읽기 전용으로 받았어요.
+- **DaemonSet**: 개수 대신 "노드마다 하나"를 적는 매니페스트. 노드 A, B, C에 `log-agent`를 하나씩 띄웠어요.
+- **hostPath**: 노드의 폴더를 컨테이너 안에 그대로 이어 붙이는 볼륨. `log-agent`는 노드의 `/var/log/pods`를 읽기 전용으로 받았어요.
 
-[^logs]: 쿠버네티스 문서 "Logging Architecture". 컨테이너가 화면에 낸 출력은 컨테이너 런타임이 노드의 파일에 적고 kubelet은 보통 `/var/log/pods` 아래에 둬요. 같은 문서는 노드마다 로그 줍는 프로그램을 두는 방법을 소개하며 이 프로그램은 모든 노드에 있어야 해서 DaemonSet으로 띄우기를 권해요. <https://kubernetes.io/docs/concepts/cluster-administration/logging/>
-[^ds]: 쿠버네티스 문서 "DaemonSet". DaemonSet은 모든 노드나 고른 노드에서 파드가 하나씩 돌게 해요. 노드가 들어오면 그 노드에 파드를 더하고 노드가 빠지면 그 파드를 치워요. 쓰임새로 노드마다 도는 저장소 프로그램, 로그 줍기, 노드 지켜보기를 들어요. <https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/>
+[^ds]: 쿠버네티스 문서 "DaemonSet". DaemonSet은 모든 노드나 고른 노드에서 파드가 하나씩 돌게 해요. 노드가 들어오면 그 노드에 파드를 더하고 노드가 빠지면 그 파드를 치워요. 쓰임새로 노드마다 도는 저장소 프로그램, 로그 모으기, 노드 지켜보기를 들어요. <https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/>
 [^hostpath]: 쿠버네티스 문서 "Volumes"의 hostPath 절. hostPath는 보안 위험이 많아 되도록 피하라고 하고 꼭 써야 하면 필요한 파일이나 폴더만 읽기 전용으로 붙이라고 해요. <https://kubernetes.io/docs/concepts/storage/volumes/#hostpath>
-[^longhorn]: Longhorn 문서 "Architecture and Concepts". Longhorn Manager 파드는 Longhorn이 도는 노드마다 DaemonSet으로 떠요. <https://longhorn.io/docs/1.13.0/concepts/>
-[^select]: 같은 DaemonSet 문서의 Running Pods on select Nodes 절. 파드 틀에 `nodeSelector`를 적으면 라벨이 맞는 노드에만 파드를 띄워요. 노드에 라벨을 붙이는 방법은 "Assign Pods to Nodes" 문서에 있어요. <https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/#running-pods-on-select-nodes>
-[^update]: 쿠버네티스 문서 "Perform a Rolling Update on a DaemonSet". `RollingUpdate` 방식에서 `maxUnavailable`은 기본 1이고 `maxSurge`는 기본 0이에요. 그래서 따로 정하지 않으면 노드 하나씩 옛 파드를 내리고 새 파드를 띄워요. <https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/>
+[^logs]: 쿠버네티스 문서 "Logging Architecture". 컨테이너가 화면에 낸 출력은 노드의 파일로 적히고 kubelet은 보통 `/var/log/pods` 아래에 둬요. 같은 문서는 노드마다 로그를 모으는 프로그램을 두려면 DaemonSet으로 띄우기를 권해요. <https://kubernetes.io/docs/concepts/cluster-administration/logging/>
+[^select]: 같은 DaemonSet 문서의 Running Pods on select Nodes 절. 파드 틀에 `nodeSelector`를 적으면 라벨이 맞는 노드에만 파드를 띄워요. <https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/#running-pods-on-select-nodes>
+[^update]: 쿠버네티스 문서 "Perform a Rolling Update on a DaemonSet". `RollingUpdate` 방식에서 `maxUnavailable`은 기본 1이고 `maxSurge`는 기본 0이에요. <https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/>

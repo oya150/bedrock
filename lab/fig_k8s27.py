@@ -1,189 +1,118 @@
 """쿠버네티스 27편 그림 만들기. 실행: python lab/fig_k8s27.py  → docs/kubernetes/img/27/*.svg
 
-예시는 9편 6절의 주문 장부 파드 셋(headless Service ledger, 10.1.0.21~23)과
-11·12편의 주문 장부 디스크를 잇는다. StatefulSet 이름은 ledger, 파드는 ledger-0, 1, 2.
-그림 안 글씨는 낱말과 숫자만 둔다. 지금 볼 곳만 빨강.
+예시는 PostgreSQL 데이터베이스 파드 db. StatefulSet 이름 db, 파드 db-0·db-1·db-2(30편이 같은 이름을 이어 씀),
+PVC는 data-db-0·1·2. 노드는 A·B·C. 노드 B를 비워 db-1이 노드 C로 옮긴다(계획된 이동).
+그림 안 글씨는 낱말과 숫자만 둔다. 강조색은 빨강 하나.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "es"))
-from figkit import (GREY, INK, LIGHT, NOTE, PAPER, PINK, RED, arrow, box, canvas, cylinder,  # noqa: E402
-                    label, outdir, save, stage)
-from matplotlib.patches import Rectangle  # noqa: E402
+from figkit import GREY, INK, LIGHT, NOTE, PAPER, PINK, RED, arrow, box, canvas, cylinder, label, outdir, save  # noqa: E402
 
-OUT = outdir("27", topic="kubernetes")
-NX = {"A": 0.25, "B": 3.2, "C": 6.15}
-NW, NY, NH = 2.65, 1.9, 2.3
+OUT = outdir("27", "kubernetes")
+MONO = ["Menlo", "Consolas", "DejaVu Sans Mono", "monospace"]
 
 
-def cross(ax, x, y, s=0.25, color=RED):
-    ax.plot([x - s, x + s], [y - s, y + s], color=color, lw=2.6)
-    ax.plot([x - s, x + s], [y + s, y - s], color=color, lw=2.6)
+def make(draw, name, x0, x1, y0, y1):
+    fig, ax = canvas(0.6 * (x1 - x0), 0.6 * (y1 - y0), x1, y1)
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    draw(ax)
+    save(fig, OUT, name)
 
 
-def node(ax, n):
-    x = NX[n]
-    box(ax, x, NY, NW, NH, fc="white", ec=INK, lw=1.4)
-    label(ax, x + 0.15, NY + NH - 0.25, f"노드 {n}", fs=10, ha="left", bold=True, color=INK)
+def pod(ax, x, y, w, h, text, hot=False, dim=False, fs=10.5):
+    """이름 라벨을 단 둥근 네모."""
+    ec = RED if hot else (GREY if dim else INK)
+    fc = PINK if hot else (LIGHT if dim else "white")
+    box(ax, x, y, w, h, fc=fc, ec=ec, lw=2.2 if hot else 1.6)
+    label(ax, x + w / 2, y + h / 2, text, fs=fs, color=RED if hot else (GREY if dim else "#222"),
+          bold=hot, family=MONO)
 
 
-def pod(ax, x, y, name, w=2.35, h=0.6, hot=False, dim=False, fs=9.5):
-    c = RED if hot else (GREY if dim else "#222")
-    box(ax, x, y, w, h, fc=PINK if hot else (LIGHT if dim else NOTE),
-        ec=RED if hot else (GREY if dim else INK), lw=1.8 if hot else 1.2)
-    label(ax, x + w / 2, y + h / 2, name, fs=fs, color=c, bold=hot)
+def node_frame(ax, x, y, w, h, name):
+    box(ax, x, y, w, h, fc=PAPER, ec=GREY, lw=1.2)
+    label(ax, x + 0.15, y + h - 0.3, name, fs=10, ha="left", color=INK, bold=True)
 
 
-def disk(ax, x, y, name, hot=False, dim=False, w=1.9):
-    c = RED if hot else (GREY if dim else INK)
-    cylinder(ax, x, y, w, 0.55, "", fc=PINK if hot else (LIGHT if dim else NOTE), ec=c)
-    label(ax, x + w / 2, y - 0.45, name, fs=9.5, color=c, bold=hot)
+def disk(ax, x, y, name, hot=False, w=2.4):
+    """디스크 원통. 이름은 원통 안에 쓴다."""
+    cylinder(ax, x, y, w, 0.9, "", fc=PINK if hot else NOTE, ec=RED if hot else INK)
+    label(ax, x + w / 2, y + 0.4, name, fs=10, color=RED if hot else "#222", bold=hot, family=MONO)
 
 
-# ── 그림 1: Deployment로 띄운 장부 셋이 신청서 하나를 두고 다퉈요 ───────────
-def deploy():
-    fig, ax = canvas(6.6, 3.3, 9.1, 4.5)
-    names = {"A": "ledger-6d4f-k2m8x", "B": "ledger-6d4f-q7w3n", "C": "ledger-6d4f-t5z9c"}
-    for n in "ABC":
-        node(ax, n)
-        pod(ax, NX[n] + 0.15, 2.5, names[n], fs=9)
-    disk(ax, 3.6, 0.55, "PVC  ledger-data")
-    ax.plot([NX["A"] + 1.32, 4.1], [2.45, 1.2], color=INK, lw=1.8)
-    label(ax, 2.55, 1.95, "붙음", fs=10, color=INK)
-    for n, tx in (("B", 4.55), ("C", 5.1)):
-        ax.plot([NX[n] + 1.32, tx], [2.45, 1.2], color=RED, lw=1.8, ls="--")
-    cross(ax, NX["B"] + 1.05, 2.0)
-    cross(ax, NX["C"] + 0.75, 2.0)
-    label(ax, 7.6, 1.2, "못 붙임", fs=10.5, color=RED, bold=True)
-    save(fig, OUT, "k8s27-deploy.svg")
+def cross(ax, cx, cy, r=0.2):
+    ax.plot([cx - r, cx + r], [cy - r, cy + r], color=RED, lw=3)
+    ax.plot([cx - r, cx + r], [cy + r, cy - r], color=RED, lw=3)
 
 
-# ── 그림 2: 다시 뜬 파드의 이름 (Deployment와 StatefulSet) ─────────────────
-def names():
-    fig, ax = canvas(7.2, 2.3, 12, 3.8)
-    for x0, title, before, after in ((0.2, "Deployment", "ledger-6d4f-q7w3n", "ledger-6d4f-h8r2v"),
-                                     (6.2, "StatefulSet", "ledger-1", "ledger-1")):
-        box(ax, x0, 0.2, 5.6, 3.3, fc=PAPER)
-        label(ax, x0 + 2.8, 3.1, title, fs=11, bold=True, color=INK)
-        pod(ax, x0 + 0.3, 1.95, before, w=2.3, dim=True, fs=8.5)
-        label(ax, x0 + 1.45, 1.55, "지워짐", fs=9.5, color=GREY)
-        arrow(ax, (x0 + 2.7, 2.25), (x0 + 3.0, 2.25), color=INK, ms=12)
-        pod(ax, x0 + 3.05, 1.95, after, w=2.3, hot=True, fs=8.5)
-        label(ax, x0 + 4.2, 1.55, "새 파드", fs=9.5, color=RED)
-        label(ax, x0 + 2.8, 0.7, "새 이름" if title == "Deployment" else "같은 이름", fs=11,
-              color=RED, bold=True)
-    save(fig, OUT, "k8s27-names.svg")
+# ── 그림 1: Deployment 파드 셋이 디스크 한 장을 두고 막힌다 ───────────────
+def deploy(ax):
+    names = ["db-5d9c7f6b8-k2m8x", "db-5d9c7f6b8-q7w3n", "db-5d9c7f6b8-t5z9c"]
+    for k, (n, nm) in enumerate(zip("ABC", names)):
+        x = 0.1 + k * 4.3
+        node_frame(ax, x, 2.6, 4.0, 1.7, f"노드 {n}")
+        pod(ax, x + 0.2, 2.8, 3.6, 0.8, nm, fs=9.5)
+    disk(ax, 5.0, 0.0, "db-data")
+    dx, dy = 6.2, 0.95
+    ax.plot([2.1, dx - 0.3], [2.75, dy], color=INK, lw=1.8)
+    label(ax, 3.0, 1.55, "붙음", fs=10, color=INK)
+    for k in (1, 2):
+        sx = 0.1 + k * 4.3 + 2.0
+        ex = dx + (0.3 if k == 2 else 0.0)
+        ax.plot([sx, ex], [2.75, dy], color=RED, lw=2, ls="--")
+        cross(ax, (sx + ex) / 2, (2.75 + dy) / 2 + 0.1)
+    label(ax, 10.6, 1.4, "못 붙임", fs=11, color=RED, bold=True)
 
 
-# ── 그림 3: 신청서 틀로 파드마다 자기 PVC를 찍어 내요 ─────────────────────
-def claims():
-    fig, ax = canvas(7.2, 2.9, 12, 4.8)
-    box(ax, 0.2, 1.4, 3.3, 2.0, fc=NOTE)
-    label(ax, 1.85, 3.0, "volumeClaimTemplates", fs=9.5, bold=True, color=INK)
-    label(ax, 1.85, 2.4, "data", fs=11)
-    label(ax, 1.85, 1.85, "10Gi", fs=11)
+# ── 그림 2: 틀 하나로 파드마다 PVC ─────────────────────────────────────
+def claims(ax):
+    box(ax, -0.4, 1.6, 3.5, 1.6, fc=NOTE)
+    label(ax, 1.35, 2.85, "volumeClaimTemplates", fs=9, family=MONO)
+    label(ax, 1.35, 2.3, "data", fs=11, bold=True, family=MONO)
+    label(ax, 1.35, 1.85, "10Gi", fs=10, color=INK, family=MONO)
     for k in range(3):
-        y = 3.6 - k * 1.45
-        arrow(ax, (3.6, 2.4), (4.4, y + 0.3), color=INK, ms=11, lw=1.5)
-        pod(ax, 4.5, y, f"ledger-{k}", w=2.2)
-        ax.plot([6.75, 7.75], [y + 0.3, y + 0.3], color=RED, lw=2.2)
-        box(ax, 7.85, y, 3.9, 0.6, fc=PINK, ec=RED, lw=1.8)
-        label(ax, 9.8, y + 0.3, f"PVC  data-ledger-{k}", fs=10, color=RED, bold=True)
-    save(fig, OUT, "k8s27-claims.svg")
+        y = 3.6 - k * 1.6
+        arrow(ax, (3.2, 2.4), (4.4, y + 0.4), ms=13, lw=1.5)
+        pod(ax, 4.5, y, 1.8, 0.8, f"db-{k}")
+        ax.plot([6.4, 7.6], [y + 0.4, y + 0.4], color=RED, lw=2.2)
+        disk(ax, 7.7, y - 0.05, f"data-db-{k}", hot=True, w=2.6)
 
 
-# ── 그림 4~5: 다시 뜬 ledger-1이 자기 PVC를 찾아 붙여요 (장면 띠 2장) ────────
-def reattach(ax, step):
-    for n in "ABC":
-        node(ax, n)
-    pod(ax, NX["A"] + 0.15, 3.0, "ledger-0")
-    pod(ax, NX["C"] + 0.15, 3.0, "ledger-2")
-    dx = {0: NX["A"] + 0.37, 1: NX["B"] + 0.37, 2: NX["C"] + 0.37}
+# ── 그림 3: 노드 C에 다시 뜬 db-1이 data-db-1을 다시 붙인다 ───────────────
+def reattach(ax):
+    for k, n in enumerate("ABC"):
+        node_frame(ax, 0.1 + k * 3.6, 2.4, 3.3, 2.5, f"노드 {n}")
+    pod(ax, 0.4, 3.0, 2.7, 0.8, "db-0")
+    pod(ax, 4.0, 3.0, 2.7, 0.8, "db-1", dim=True)
+    label(ax, 5.35, 2.65, "비움", fs=10, color=GREY)
+    pod(ax, 7.6, 3.55, 2.7, 0.75, "db-2", fs=10)
+    pod(ax, 7.6, 2.6, 2.7, 0.75, "db-1", hot=True, fs=10)
     for k in range(3):
-        disk(ax, dx[k], 0.55, f"data-ledger-{k}", hot=(k == 1 and step == 2))
-    ax.plot([NX["A"] + 1.32, NX["A"] + 1.32], [2.95, 1.2], color=GREY, lw=1.4)
-    ax.plot([NX["C"] + 1.32, NX["C"] + 1.32], [2.95, 1.2], color=GREY, lw=1.4)
-    if step == 1:
-        pod(ax, NX["B"] + 0.15, 3.0, "ledger-1", dim=True)
-        cross(ax, NX["B"] + 1.32, 3.3, s=0.3)
-        ax.plot([NX["B"] + 1.32, NX["B"] + 1.32], [2.95, 1.2], color=GREY, lw=1.4, ls="--")
-        label(ax, NX["B"] + 1.32, 2.4, "지워짐", fs=10, color=RED, bold=True)
-    else:
-        pod(ax, NX["C"] + 0.15, 2.2, "ledger-1", hot=True)
-        ax.plot([NX["C"] + 0.6, NX["B"] + 1.32], [2.15, 1.2], color=RED, lw=2.2)
-        label(ax, 3.85, 1.55, "다시 붙임", fs=10, color=RED, bold=True)
+        disk(ax, 0.55 + k * 3.6, 0.2, f"data-db-{k}", hot=(k == 1))
+    ax.plot([7.6, 6.2], [2.95, 1.1], color=RED, lw=2.4)
+    label(ax, 7.75, 1.7, "다시 붙임", fs=10.5, color=RED, bold=True, ha="left")
 
 
-# ── 그림 6: headless Service가 파드마다 이름을 줘요 ───────────────────────
-def dns():
-    fig, ax = canvas(7.2, 2.6, 12, 4.3)
-    pod(ax, 0.2, 1.8, "주문 처리 파드", w=2.4)
-    box(ax, 3.6, 2.45, 4.3, 1.75, fc=PAPER, round_=False)
-    label(ax, 5.75, 3.95, "DNS", fs=10, bold=True, color=INK)
-    rows = [("ledger-0.ledger", "10.1.0.21"), ("ledger-1.ledger", "10.1.0.22"), ("ledger-2.ledger", "10.1.0.23")]
-    for k, (nm, ip) in enumerate(rows):
-        y = 3.5 - k * 0.45
-        c = RED if k == 0 else "#222"
-        label(ax, 3.8, y, nm, fs=9.5, ha="left", color=c, bold=(k == 0))
-        label(ax, 7.75, y, ip, fs=9.5, ha="right", color=c, bold=(k == 0))
-    arrow(ax, (2.0, 2.45), (3.55, 3.5), color=RED, ms=12, rad=-0.2)
-    label(ax, 2.3, 3.35, "① 묻기", fs=9.5, color=RED)
-    arrow(ax, (3.55, 3.2), (2.4, 2.45), color=RED, ms=12, rad=-0.2)
-    label(ax, 3.15, 2.45, "②", fs=9.5, color=RED)
-    for k in range(3):
-        y = 3.2 - k * 1.2
-        pod(ax, 9.2, y, f"ledger-{k}", w=2.5, hot=(k == 0))
-    arrow(ax, (2.65, 2.0), (9.15, 3.4), color=RED, ms=13, lw=2.2, rad=0.25)
-    label(ax, 6.3, 1.65, "③ 쓰기", fs=10, color=RED, bold=True)
-    save(fig, OUT, "k8s27-dns.svg")
-
-
-# ── 그림 7: 0부터 차례로 띄우고 큰 번호부터 내려요 ────────────────────────
-def order():
-    fig, ax = canvas(7.2, 2.4, 12, 4.0)
-    rows = (("늘릴 때", [0, 1, 2], 2.65, True), ("줄일 때 · 바꿀 때", [2, 1, 0], 0.55, False))
-    for title, seq, y, hot in rows:
-        label(ax, 0.2, y + 0.95, title, fs=10.5, ha="left", bold=True, color=RED if hot else INK)
-        for j, k in enumerate(seq):
-            x = 0.2 + j * 4.0
-            pod(ax, x, y, f"ledger-{k}", w=2.3, hot=(hot and j == 0))
-            label(ax, x + 1.15, y - 0.3, f"{j + 1}번째", fs=9, color=RED if (hot and j == 0) else INK)
-            if j < 2:
-                arrow(ax, (x + 2.4, y + 0.3), (x + 3.9, y + 0.3), color=RED if hot else INK, ms=12)
-                label(ax, x + 3.15, y + 0.62, "준비 ✓" if hot else "다 내림", fs=9, color=RED if hot else INK)
-    save(fig, OUT, "k8s27-order.svg")
-
-
-# ── 그림 8: 판단 ───────────────────────────────────────────────────
-def decide():
-    fig, ax = canvas(10, 4.2, 15, 6.4)
-    box(ax, 0.3, 4.6, 6.0, 1.3, fc=NOTE)
-    label(ax, 3.3, 5.25, "파드끼리 바꿔 써도 되나요?", fs=10.5, bold=True)
-    arrow(ax, (6.4, 5.25), (8.4, 5.25))
-    label(ax, 7.4, 5.55, "예", fs=10, color=INK)
-    box(ax, 8.5, 4.6, 6.2, 1.3, fc=PAPER)
-    label(ax, 11.6, 5.25, "Deployment", fs=10.5)
-    arrow(ax, (3.3, 4.5), (3.3, 3.5), color=RED)
-    label(ax, 3.6, 4.0, "아니요", fs=10, color=RED, ha="left")
-    box(ax, 0.3, 2.2, 6.0, 1.2, fc=NOTE)
-    label(ax, 3.3, 2.8, "파드마다 자기 디스크가 있나요?", fs=10.5, bold=True)
-    arrow(ax, (6.4, 2.8), (8.4, 2.8))
-    label(ax, 7.4, 3.1, "아니요", fs=10, color=INK)
-    box(ax, 8.5, 2.2, 6.2, 1.2, fc=PAPER)
-    label(ax, 11.6, 2.8, "StatefulSet", fs=10.5)
-    arrow(ax, (3.3, 2.1), (3.3, 1.3), color=RED)
-    label(ax, 3.6, 1.7, "예", fs=10, color=RED, ha="left")
-    box(ax, 0.3, 0.1, 6.0, 1.1, fc=PINK, ec=RED)
-    label(ax, 3.3, 0.65, "StatefulSet + 신청서 틀", fs=11.5, color=RED, bold=True)
-    save(fig, OUT, "k8s27-decide.svg")
+# ── 그림 4: 늘릴 때와 줄이거나 바꿀 때의 순서 ───────────────────────────
+def order(ax):
+    rows = [("늘릴 때", ["db-0", "db-1", "db-2"], "준비됨", True),
+            ("줄이거나 바꿀 때", ["db-2", "db-1", "db-0"], "내림", False)]
+    for r, (title, names, between, hot) in enumerate(rows):
+        y = 1.9 - r * 1.7
+        label(ax, 1.3, y + 0.4, title, fs=11, bold=True, color=RED if hot else "#222")
+        for k, n in enumerate(names):
+            x = 3.0 + k * 3.2
+            pod(ax, x, y, 1.6, 0.8, n, hot=hot and k == 0)
+            if k < 2:
+                c = RED if hot else INK
+                arrow(ax, (x + 1.7, y + 0.4), (x + 3.1, y + 0.4), color=c, ms=13, lw=1.8)
+                label(ax, x + 2.4, y + 0.8, between, fs=9.5, color=c)
 
 
 if __name__ == "__main__":
-    deploy()
-    names()
-    claims()
-    stage(reattach, 2, OUT, "k8s27-reattach", (6.6, 3.3), (9.1, 4.5))
-    dns()
-    order()
-    decide()
+    make(deploy, "k8s27-deploy.svg", 0, 13, -0.2, 4.4)
+    make(claims, "k8s27-claims.svg", -0.6, 10.5, -0.1, 4.9)
+    make(reattach, "k8s27-reattach.svg", 0, 11, 0, 5.0)
+    make(order, "k8s27-order.svg", 0, 11.7, 0.0, 3.0)

@@ -1,186 +1,125 @@
 """쿠버네티스 11편 그림 만들기. 실행: python lab/fig_k8s11.py  → docs/kubernetes/img/11/*.svg
 
-예시는 빵집 주문 앱의 주문 장부(데이터베이스). 주문 3건: 크루아상 2개, 식빵 1개, 단팥빵 3개.
-신청서(PVC)는 주문 장부 · 10Gi · 한 노드에서 읽고 쓰기.
-그림 안 글씨는 낱말과 숫자만 둔다. 지금 볼 곳만 빨강.
+예시는 PostgreSQL을 띄운 데이터베이스 파드 db와 PVC db-data(10Gi)다. 이 편 안에서만 쓴다.
+그림 안 글씨는 낱말과 숫자만 둔다. 강조색은 빨강 하나.
+화살표는 이 편에서 "일이 넘어가는 차례" 하나로만 쓴다. 디스크가 붙은 것은 굵은 선(화살표 아님)으로 그린다.
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "es"))
-from figkit import (GREY, INK, NOTE, PAPER, PINK, RED, arrow, box, canvas, cell,  # noqa: E402
-                    cylinder, label, outdir, save, stage)
+from figkit import GREY, INK, LIGHT, PAPER, PINK, RED, arrow, box, canvas, cell, cylinder, label, outdir, save  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
-OUT = outdir("11", topic="kubernetes")
-ORDERS = ["크루아상 2", "식빵 1", "단팥빵 3"]
+OUT = outdir("11", "kubernetes")
+MONO = ["Menlo", "Consolas", "DejaVu Sans Mono", "monospace"]
 
 
-def cross(ax, x, y, s=0.5, color=RED):
-    ax.plot([x - s, x + s], [y - s, y + s], color=color, lw=3)
-    ax.plot([x - s, x + s], [y + s, y - s], color=color, lw=3)
+def make(draw, name, x0, x1, y0, y1):
+    fig, ax = canvas(0.6 * (x1 - x0), 0.6 * (y1 - y0), x1, y1)
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    draw(ax)
+    save(fig, OUT, name)
 
 
-def pod(ax, x, y, w, h, name="주문 장부 파드", hot=False, dim=False):
+def pod(ax, x, y, w=3.0, h=1.0, name="db", hot=False, dim=False):
     ec = RED if hot else (GREY if dim else INK)
-    box(ax, x, y, w, h, fc=PINK if hot else ("white" if dim else NOTE), ec=ec, lw=2.0 if hot else 1.5)
-    label(ax, x + w / 2, y + h - 0.3, name, fs=10.5, color=RED if hot else (GREY if dim else "#222"), bold=True)
+    box(ax, x, y, w, h, fc=PINK if hot else (LIGHT if dim else PAPER), ec=ec, lw=2.2 if hot else 1.6)
+    label(ax, x + w / 2, y + h / 2, name, fs=11.5, bold=True, family=MONO if name.isascii() else None,
+          color=RED if hot else (GREY if dim else "#222"))
 
 
-def disk(ax, x, y, name, hot=False, dim=False, w=2.6, h=1.3):
-    c = RED if hot else (GREY if dim else INK)
-    cylinder(ax, x, y, w, h, name, fc=PINK if hot else NOTE, ec=c, color=c)
-    label(ax, x + w / 2, y + h / 2, "주문 1, 2, 3", fs=10.5, color=c)
+def rows(ax, x, y, hot=False, blank=False, dim=False):
+    for k in range(3):
+        if blank:
+            ax.add_patch(Rectangle((x, y - k * 0.45), 2.4, 0.4, fc="white", ec=RED, lw=1.5, ls="--"))
+        else:
+            cell(ax, x, y - k * 0.45, 2.4, 0.4, f"notes 행 {k + 1}", hot=hot, dim=dim, fs=9.5)
 
 
-# ── 그림 1: 컨테이너 안에 적은 주문은 파드와 함께 사라져요 ───────────────
-def lost():
-    fig, ax = canvas(7.2, 3.4, 12, 5.6)
-
-    def side(x, name, full):
-        pod(ax, x, 0.4, 4.6, 4.8, name=name, hot=not full)
-        box(ax, x + 0.4, 0.8, 3.8, 3.6, fc="white", lw=1.2)
-        label(ax, x + 2.3, 4.05, "컨테이너", fs=10, color=INK)
-        for k, s in enumerate(ORDERS):
-            y = 3.0 - k * 0.95
-            if full:
-                cell(ax, x + 0.8, y, 3.0, 0.75, s, fs=10.5)
-            else:
-                ax.add_patch(Rectangle((x + 0.8, y), 3.0, 0.75, fc="white", ec=RED, lw=1.4, ls="--"))
-
-    side(0.3, "주문 장부 파드", True)
-    side(7.1, "새 파드", False)
-    arrow(ax, (5.1, 2.8), (6.9, 2.8), color=RED, ms=16)
-    label(ax, 6.0, 3.3, "다시 뜸", fs=10.5, color=RED, bold=True)
-    save(fig, OUT, "k8s11-lost.svg")
+# ── 그림 1: 새 파드의 폴더는 비어 있다 ────────────────────────────────────
+def lost(ax):
+    for x, hot in [(0.2, False), (7.4, True)]:
+        box(ax, x, 0.1, 4.0, 3.0, fc=PINK if hot else PAPER, ec=RED if hot else INK, lw=2.2 if hot else 1.6)
+        label(ax, x + 2.0, 2.75, "새 파드 db" if hot else "파드 db", fs=11.5, bold=True, color=RED if hot else "#222")
+        label(ax, x + 2.0, 2.2, "/var/lib/postgresql/data", fs=8.5, family=MONO, color=INK)
+        rows(ax, x + 0.8, 1.45, blank=hot)
+    arrow(ax, (4.45, 1.6), (7.2, 1.6), color=RED, lw=2.2, ms=16)
+    label(ax, 5.6, 2.0, "지우고 새로 뜸", fs=10.5, color=RED, bold=True)
 
 
-# ── 그림 2: 파드 바깥의 디스크는 남아요 ────────────────────────────────
-def outside():
-    fig, ax = canvas(7.2, 3.8, 12, 6.6)
-    pod(ax, 0.4, 3.9, 4.4, 2.2, name="지워진 파드", dim=True)
-    cross(ax, 2.6, 4.75, s=0.55)
-    pod(ax, 7.2, 3.9, 4.4, 2.2, name="새 파드", hot=True)
-    label(ax, 9.4, 4.75, "컨테이너", fs=10, color=RED)
-    disk(ax, 4.7, 0.6, "디스크 (파드 바깥)", hot=True)
-    ax.plot([2.6, 4.65], [3.85, 1.4], color=GREY, lw=2, ls="--")
-    ax.plot([9.4, 7.35], [3.85, 1.4], color=RED, lw=3.5)
-    label(ax, 9.6, 2.3, "다시 붙임", fs=10.5, color=RED, bold=True)
-    save(fig, OUT, "k8s11-outside.svg")
+# ── 그림 2: 바깥 디스크는 남고 새 파드가 다시 붙인다 ─────────────────────
+def outside(ax):
+    pod(ax, 0.3, 3.2, dim=True)
+    label(ax, 1.8, 4.55, "지운 파드", fs=10, color=GREY)
+    pod(ax, 7.7, 3.2, name="새 db", hot=True)
+    cylinder(ax, 3.9, 0.2, 3.2, 1.6, "")
+    label(ax, 5.5, -0.35, "디스크 (파드 바깥)", fs=11, bold=True)
+    rows(ax, 4.3, 1.45)
+    ax.plot([1.8, 3.85], [3.15, 1.2], color=GREY, lw=1.8, ls="--")
+    ax.plot([9.2, 7.15], [3.15, 1.2], color=RED, lw=3.2)
+    label(ax, 9.3, 2.45, "다시 붙임", fs=10.5, color=RED, bold=True)
 
 
-# ── 그림 3: 신청서와 디스크 짝짓기 ─────────────────────────────────────
-def pvc(ax, x, y, hot=False, w=4.3, h=3.4):
-    ec, c = (RED, RED) if hot else (INK, "#222")
-    box(ax, x, y, w, h, fc=PINK if hot else "white", ec=ec, lw=2.0 if hot else 1.5, round_=False)
-    label(ax, x + 0.3, y + h - 0.45, "PVC (디스크 신청서)", fs=11.5, ha="left", bold=True, color=c)
-    for k, s in enumerate(["이름: 주문 장부", "크기: 10Gi", "한 노드에서 읽고 쓰기"]):
-        label(ax, x + 0.4, y + h - 1.25 - k * 0.65, s, fs=10.5, ha="left", color=c)
+# ── 그림 3: 신청서에서 새 PV가 생기기까지 ────────────────────────────────
+def dynamic(ax):
+    def card(x, y, w, h, top, sub, hot=False):
+        box(ax, x, y, w, h, fc=PINK if hot else PAPER, ec=RED if hot else INK, lw=2.2 if hot else 1.6)
+        label(ax, x + w / 2, y + h - 0.35, top, fs=11, bold=True, color=RED if hot else "#222")
+        if sub:
+            label(ax, x + w / 2, y + 0.35, sub, fs=9.5, family=MONO, color=RED if hot else INK)
+
+    card(0.2, 3.6, 2.8, 1.2, "PVC", "db-data 10Gi")
+    card(0.2, 1.6, 2.8, 1.2, "StorageClass", "standard")
+    card(4.4, 1.6, 2.8, 1.2, "CSI 드라이버", None)
+    box(ax, 8.4, -0.3, 3.4, 2.7, fc=LIGHT, ec=INK, lw=1.4)
+    label(ax, 10.1, 2.1, "저장 장치", fs=10, color=INK)
+    cylinder(ax, 9.3, 0.7, 1.6, 0.8, "", fc=PINK, ec=RED, color=RED)
+    label(ax, 10.1, 0.05, "새 디스크", fs=10.5, bold=True, color=RED)
+    card(8.6, 3.6, 3.0, 1.2, "PV 10Gi", None, hot=True)
+
+    def step(a, b, n, at):
+        arrow(ax, a, b, color=INK, lw=1.8, ms=14)
+        label(ax, at[0], at[1], n, fs=12, bold=True, color=RED)
+
+    step((1.6, 3.55), (1.6, 2.85), "①", (1.15, 3.2))
+    step((3.05, 2.2), (4.35, 2.2), "②", (3.7, 2.55))
+    step((7.25, 2.0), (9.2, 1.1), "③", (8.1, 1.95))
+    step((10.1, 2.45), (10.1, 3.55), "④", (10.55, 3.0))
+    ax.plot([3.05, 8.55], [4.2, 4.2], color=RED, lw=3.2)
+    label(ax, 5.8, 4.5, "짝", fs=10.5, color=RED, bold=True)
 
 
-def claim():
-    fig, ax = canvas(7.2, 3.4, 12, 5.8)
-    pvc(ax, 0.4, 1.0)
-    label(ax, 9.6, 5.3, "이미 있는 PV", fs=10.5, color=INK, bold=True)
-    cell(ax, 7.9, 3.5, 3.4, 1.1, "PV · 5Gi", dim=True, fs=11.5)
-    cell(ax, 7.9, 1.0, 3.4, 1.1, "PV · 20Gi", hot=True, fs=11.5)
-    label(ax, 6.3, 4.2, "작음 ✗", fs=11, color=INK)
-    ax.plot([4.75, 7.85], [2.4, 1.55], color=RED, lw=4)
-    label(ax, 6.3, 2.35, "짝", fs=11.5, color=RED, bold=True)
-    save(fig, OUT, "k8s11-claim.svg")
+# ── 그림 4: 노드를 비우면 디스크를 떼어 옮겨 붙인다 ─────────────────────
+def move(ax):
+    def scene(x0, after):
+        label(ax, x0 + 2.9, 5.15, "뒤" if after else "앞", fs=11.5, bold=True, color=RED if after else "#222")
+        for k, name in enumerate(["노드 A", "노드 B"]):
+            nx = x0 + k * 3.0
+            dim = after and k == 0
+            box(ax, nx, 2.4, 2.7, 2.3, fc=LIGHT if dim else "white", ec=GREY if dim else INK, lw=1.4)
+            label(ax, nx + 1.35, 4.4, name, fs=11, bold=True, color=GREY if dim else "#222")
+        cylinder(ax, x0 + 2.0, 0.1, 1.7, 0.9, "")
+        label(ax, x0 + 2.85, -0.4, "db-data", fs=10.5, family=MONO)
+        if not after:
+            pod(ax, x0 + 0.35, 2.8, w=2.0, h=0.9)
+            ax.plot([x0 + 1.35, x0 + 2.6], [2.75, 1.3], color=INK, lw=3.2)
+        else:
+            pod(ax, x0 + 0.35, 2.8, w=2.0, h=0.9, dim=True)
+            label(ax, x0 + 1.35, 4.0, "비움", fs=10, color=RED)
+            pod(ax, x0 + 3.35, 2.8, w=2.0, h=0.9, name="새 db", hot=True)
+            ax.plot([x0 + 1.35, x0 + 2.6], [2.75, 1.35], color=GREY, lw=1.8, ls="--")
+            ax.plot([x0 + 4.35, x0 + 3.1], [2.75, 1.35], color=RED, lw=3.2)
 
-
-# ── 그림 4: 맞는 디스크가 없으면 CSI 드라이버가 만들어요 ─────────────────
-def step_no(ax, x, y, n):
-    label(ax, x, y, n, fs=12, color=RED, bold=True)
-
-
-def dynamic():
-    fig, ax = canvas(7.2, 3.8, 12, 6.6)
-    pvc(ax, 0.3, 3.2, w=4.0, h=3.0)
-    box(ax, 0.3, 0.4, 4.0, 1.5, fc=PAPER)
-    label(ax, 2.3, 1.4, "StorageClass", fs=11, bold=True)
-    label(ax, 2.3, 0.8, "만드는 쪽: CSI 드라이버", fs=10, color=INK)
-    arrow(ax, (2.3, 3.1), (2.3, 2.0), color=RED, ms=14)
-    step_no(ax, 2.75, 2.55, "①")
-    box(ax, 4.9, 0.65, 2.6, 1.0, fc=NOTE)
-    label(ax, 6.2, 1.15, "CSI 드라이버", fs=11, bold=True)
-    arrow(ax, (4.35, 1.15), (4.85, 1.15), color=RED, ms=14)
-    step_no(ax, 4.6, 1.8, "②")
-    box(ax, 8.0, 0.3, 3.6, 2.7, fc="white")
-    label(ax, 9.8, 2.65, "저장 장치", fs=10.5, color=INK, bold=True)
-    cylinder(ax, 8.7, 0.8, 2.2, 1.0, "", fc=PINK, ec=RED)
-    label(ax, 9.8, 1.3, "새 디스크", fs=10.5, color=RED)
-    arrow(ax, (7.55, 1.15), (8.6, 1.15), color=RED, ms=14)
-    step_no(ax, 7.75, 1.65, "③")
-    cell(ax, 8.2, 4.6, 3.2, 1.1, "PV · 10Gi", hot=True, fs=11.5)
-    arrow(ax, (9.8, 3.05), (9.8, 4.5), color=RED, ms=14)
-    step_no(ax, 10.25, 3.75, "④")
-    ax.plot([4.35, 8.15], [5.0, 5.15], color=RED, lw=4)
-    label(ax, 6.2, 5.45, "짝", fs=11.5, color=RED, bold=True)
-    save(fig, OUT, "k8s11-dynamic.svg")
-
-
-# ── 그림 5~7: 파드가 뜬 노드에 디스크를 붙여요 (장면 띠 3장) ─────────────
-NODES = {"A": 0.3, "B": 4.1}
-
-
-def attach(ax, step):
-    for n, x in NODES.items():
-        box(ax, x, 3.5, 3.4, 2.8, fc="white")
-        label(ax, x + 0.25, 6.0, f"노드 {n}", fs=10.5, ha="left", bold=True, color=INK)
-    box(ax, 0.3, 0.3, 7.2, 2.4, fc="white")
-    label(ax, 0.55, 2.4, "저장 장치", fs=10.5, ha="left", bold=True, color=INK)
-    cylinder(ax, 2.7, 0.75, 2.4, 1.1, "", fc=NOTE)
-    label(ax, 3.9, 1.3, "PV · 주문 장부", fs=10.5)
-    box(ax, 8.4, 4.4, 3.2, 1.0, fc=PAPER)
-    label(ax, 10.0, 4.9, "CSI 드라이버", fs=11, bold=True)
-    if step == 1:
-        pod(ax, 0.7, 4.0, 2.6, 1.6, hot=True)
-        ax.plot([3.4, 2.0], [1.95, 3.95], color=RED, lw=3.5)
-        label(ax, 10.0, 2.6, "A에 붙임", fs=12, color=RED, bold=True)
-    elif step == 2:
-        pod(ax, 0.7, 4.0, 2.6, 1.6, dim=True)
-        label(ax, 2.0, 4.55, "비움", fs=13, color=RED, bold=True)
-        pod(ax, 4.5, 4.0, 2.6, 1.6, name="새 파드", hot=True)
-        ax.plot([3.4, 2.0], [1.95, 3.95], color=GREY, lw=3.5)
-        label(ax, 5.8, 4.55, "?", fs=16, color=RED, bold=True)
-        label(ax, 10.0, 2.6, "아직 A에 붙어 있음", fs=12, color=RED, bold=True)
-    else:
-        pod(ax, 4.5, 4.0, 2.6, 1.6, name="새 파드", hot=True)
-        ax.plot([3.4, 2.0], [1.95, 3.95], color=GREY, lw=1.5, ls="--")
-        ax.plot([4.4, 5.8], [1.95, 3.95], color=RED, lw=3.5)
-        label(ax, 10.0, 2.6, "A에서 뗌 → B에 붙임", fs=12, color=RED, bold=True)
-
-
-# ── 그림 8: 판단 ───────────────────────────────────────────────────
-def decide():
-    fig, ax = canvas(10, 4.2, 15, 6.4)
-    box(ax, 0.3, 4.6, 6.0, 1.3, fc=NOTE)
-    label(ax, 3.3, 5.25, "파드가 사라져도 남아야 하나요?", fs=10.5, bold=True)
-    arrow(ax, (6.4, 5.25), (8.4, 5.25))
-    label(ax, 7.4, 5.55, "아니요", fs=10, color=INK)
-    box(ax, 8.5, 4.6, 6.2, 1.3, fc=PAPER)
-    label(ax, 11.6, 5.25, "컨테이너 안 (임시 파일)", fs=10.5)
-    arrow(ax, (3.3, 4.5), (3.3, 3.5))
-    label(ax, 3.6, 4.0, "예", fs=10, color=INK, ha="left")
-    box(ax, 0.3, 2.2, 6.0, 1.2, fc=NOTE)
-    label(ax, 3.3, 2.8, "여러 노드에서 동시에 고치나요?", fs=10.5, bold=True)
-    arrow(ax, (6.4, 2.8), (8.4, 2.8))
-    label(ax, 7.4, 3.1, "예", fs=10, color=INK)
-    box(ax, 8.5, 2.2, 6.2, 1.2, fc=PAPER)
-    label(ax, 11.6, 2.8, "함께 쓰는 저장소 (ReadWriteMany)", fs=10.5)
-    arrow(ax, (3.3, 2.1), (3.3, 1.3), color=RED)
-    label(ax, 3.6, 1.7, "아니요", fs=10, color=RED, ha="left")
-    box(ax, 0.3, 0.1, 6.0, 1.1, fc=PINK, ec=RED)
-    label(ax, 3.3, 0.65, "PVC (ReadWriteOnce)", fs=11, color=RED, bold=True)
-    save(fig, OUT, "k8s11-decide.svg")
+    scene(0.0, False)
+    ax.plot([6.15, 6.15], [0.0, 5.0], color=GREY, lw=1.2, ls="--")
+    scene(6.5, True)
+    label(ax, 9.4, -0.95, "A에서 떼고 B에 붙임", fs=10.5, color=RED, bold=True)
 
 
 if __name__ == "__main__":
-    lost()
-    outside()
-    claim()
-    dynamic()
-    stage(attach, 3, OUT, "k8s11-attach", (7.2, 3.8), (12, 6.6))
-    decide()
+    make(lost, "k8s11-lost.svg", 0, 11.6, 0, 3.3)
+    make(outside, "k8s11-outside.svg", 0, 11.6, -0.7, 4.8)
+    make(dynamic, "k8s11-dynamic.svg", 0, 12, -0.5, 5.0)
+    make(move, "k8s11-move.svg", -0.3, 12.4, -1.3, 5.5)

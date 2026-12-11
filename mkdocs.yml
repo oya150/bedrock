@@ -161,26 +161,26 @@ nav:
         - 15. HNSW, 벡터 검색이 뜻이 비슷한 글을 빨리 찾는 길: elasticsearch/15-hnsw.md
       - 3단계 · 쿠버네티스:
         - kubernetes/index.md
-        - 1. 컨테이너, 칸막이와 한도를 씌운 프로그램: kubernetes/01-container.md
+        - 1. 컨테이너, 칸막이와 한도를 씌운 프로세스: kubernetes/01-container.md
         - 2. 이미지와 레이어, 층층이 쌓인 컨테이너의 틀: kubernetes/02-image-layers.md
-        - 3. 파일 주인 번호, 컨테이너 안의 root와 fsGroup: kubernetes/03-user-and-permissions.md
-        - 4. 같이 쓰는 커널, 컨테이너 칸막이가 뚫리는 길: kubernetes/04-shared-kernel.md
+        - 3. 사용자 번호, 컨테이너 안의 root와 fsGroup: kubernetes/03-user-and-permissions.md
+        - 4. 같이 쓰는 커널, 컨테이너 사이 벽이 한꺼번에 뚫리는 길: kubernetes/04-shared-kernel.md
         - 5. microVM, 자기 커널을 갖고도 빨리 뜨는 작은 VM: kubernetes/05-microvm.md
-        - 6. gVisor와 RuntimeClass, 파드마다 벽의 두께 고르기: kubernetes/06-sandbox-runtimes.md
+        - 6. gVisor와 RuntimeClass, 컨테이너와 VM 사이에서 파드마다 고르기: kubernetes/06-sandbox-runtimes.md
         - 7. 조정 루프, 쿠버네티스가 원하는 상태를 지키는 방법: kubernetes/07-reconcile-loop.md
         - 8. 롤링 업데이트, 설정 한 줄에 파드가 모두 바뀌는 까닭: kubernetes/08-rolling-update.md
         - 9. Service, 자꾸 바뀌는 파드를 이름 하나로 찾아가기: kubernetes/09-service.md
-        - 10. requests와 limits, 파드가 쓰는 CPU와 메모리 정하기: kubernetes/10-requests-limits.md
+        - 10. requests와 limits, 예약과 한도: kubernetes/10-requests-limits.md
         - 11. PV와 PVC, 파드가 사라져도 남는 디스크: kubernetes/11-persistent-volume.md
         - 12. Longhorn, 노드 하나가 죽어도 남는 디스크: kubernetes/12-longhorn.md
-        - 13. 스냅샷, 디스크를 순식간에 찍고 되돌리는 방법: kubernetes/13-snapshot.md
-        - 14. Longhorn v2 엔진, 커널을 건너뛰고 디스크를 다루는 저장 엔진: kubernetes/14-longhorn-v2-spdk.md
+        - 13. 스냅샷, 디스크를 복사하지 않고 지금 모습을 남기기: kubernetes/13-snapshot.md
+        - 14. Longhorn v2 엔진, 커널을 거치지 않고 디스크를 다루기: kubernetes/14-longhorn-v2-spdk.md
         - 15. 이미지 받기, 새 노드에서 컨테이너가 늦게 뜨는 까닭: kubernetes/15-image-pull.md
-        - 16. 자바 프로그램의 시작 준비, 클래스 읽기, 예열, 미리 저장하기: kubernetes/16-jvm-startup.md
-        - 17. Secret, 쿠버네티스가 비밀번호를 담는 봉투: kubernetes/17-secret.md
-        - 18. 최소 권한, 들어갈 방의 열쇠만 주기: kubernetes/18-least-privilege.md
-        - 19. 파드 네트워크와 CNI, 어느 노드의 파드든 주소 하나로 닿는 길: kubernetes/19-pod-network.md
-        - 20. Ingress와 Gateway, 바깥 요청이 클러스터로 들어오는 문: kubernetes/20-ingress.md
+        - 16. 자바 시작 시간, 클래스 읽기와 예열을 미리 해 두기: kubernetes/16-jvm-startup.md
+        - 17. Secret, 알아볼 수 없게 적혔을 뿐 잠기지는 않은 값: kubernetes/17-secret.md
+        - 18. 최소 권한, 동사와 대상을 좁혀서 주기: kubernetes/18-least-privilege.md
+        - 19. 파드 네트워크, 어느 노드의 파드든 주소 하나로 닿는 길: kubernetes/19-pod-network.md
+        - 20. Ingress와 Gateway API, 바깥 요청이 클러스터로 들어오는 문: kubernetes/20-ingress.md
         - 21. NetworkPolicy, 파드끼리 오갈 길 정하기: kubernetes/21-network-policy.md
         - 22. 스케줄러, 파드가 뜰 노드 고르기: kubernetes/22-scheduler.md
         - 23. 프로브, 살아 있음과 준비됨을 따로 묻기: kubernetes/23-probes.md
